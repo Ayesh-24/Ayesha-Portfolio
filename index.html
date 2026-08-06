@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayesha Madni | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Naye Attractive Features Ka Custom CSS -->
+    <style>
+        .profile-pulse {
+            animation: neonPulse 2s infinite alternate;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--neon-blue);
+        }
+        @keyframes neonPulse {
+            0% { box-shadow: 0 0 10px rgba(0, 217, 255, 0.2), 0 0 20px rgba(0, 217, 255, 0.2); }
+            100% { box-shadow: 0 0 25px rgba(0, 217, 255, 0.8), 0 0 50px rgba(168, 85, 247, 0.6); }
+        }
+        .tilt-card {
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            transform-style: preserve-3d;
+        }
+        .contact-value:hover { text-shadow: 0 0 10px var(--neon-blue); }
+    </style>
+</head>
+<body>
+
+    <!-- Cursor Glow & Scroll Progress -->
+    <div class="cursor-glow"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Preloader -->
+    <div class="loader" id="loader">
+        <div class="loader-inner">
+            <div class="loader-ring"></div>
+            <div class="loader-text">SYSTEM INITIALIZING...</div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo"><span class="logo-bracket">{</span> <span class="logo-accent">Ayesha</span> <span class="logo-bracket">}</span></a>
+            <div class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <button class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-grid-overlay"></div>
+        <div class="hero-container">
+            <div class="hero-content reveal-left">
+                <div class="hero-eyebrow">
+                    <div class="status-dot"></div> READY FOR NEW PROJECTS
+                </div>
+                <h1 class="hero-title">
+                    <span class="hero-hello">Hello, I'm</span>
+                    <span class="hero-name">Ayesha Madni</span>
+                </h1>
+                <div class="hero-subtitle">
+                    <span class="typed-text" id="typedText"></span><span class="typed-cursor">|</span>
+                </div>
+                <p class="hero-desc">
+                    I bridge the gap between code and creativity. Specializing in full-stack web environments, mobile app development, and ultra-photorealistic AI video generation.
+                </p>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-primary ripple">Explore My Work</a>
+                    <a href="https://github.com/Ayesh-24" target="_blank" class="btn btn-outline ripple">GitHub Profile</a>
+                </div>
+            </div>
+            
+            <div class="hero-visual reveal-right">
+                <div class="hero-orb">
+                    <div class="orb-ring orb-ring-1"></div>
+                    <div class="orb-ring orb-ring-2"></div>
+                    <div class="orb-ring orb-ring-3"></div>
+                    <div class="orb-core">
+                        <span class="orb-icon">AM</span>
+                    </div>
+                    <div class="orb-chip chip-1">HTML/CSS</div>
+                    <div class="orb-chip chip-2">Python & PHP</div>
+                    <div class="orb-chip chip-3">SQL</div>
+                    <div class="orb-chip chip-4">AI Gen</div>
+                    <div class="orb-chip chip-5">Mobile Apps</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Skills Section -->
+    <section id="about" class="section">
+        <div class="section-container">
+            <div class="section-header reveal-up">
+                <span class="section-tag">01. Background</span>
+                <h2 class="section-title text-gradient">About Me & Skills</h2>
+            </div>
+            
+            <div class="about-grid">
+                <div class="about-image-wrap reveal-left">
+                    <div class="about-image-frame">
+                        <div class="about-image-border"></div>
+                        <div class="about-image-placeholder profile-pulse">
+                            <!-- TASVEER YAHAN HAI SATH NEON GLOW KE -->
+                            <img src="Ayesha.jpeg" alt="Ayesha Madni" style="width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; border-radius: calc(var(--radius-lg) - 2px);">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-content reveal-right">
+                    <h3 class="about-heading">Bridging Code & Creativity</h3>
+                    <p class="about-text">
+                        I am an ambitious IT Professional currently completing my BSIT degree. I specialize in merging technical logic with visual creativity. From structuring relational databases and managing local servers to crafting cinematic AI content with advanced prompt engineering, my goal is to build innovative and seamless digital experiences.
+                    </p>
+                    
+                    <div class="skills-grid" style="margin-top: 30px;">
+                        <!-- Skills with 3D Tilt Class -->
+                        <div class="skill-card tilt-card">
+                            <div class="skill-top"><span class="skill-name">HTML/CSS & Bootstrap</span><span class="skill-percent">95%</span></div>
+                            <div class="skill-bar"><div class="skill-fill" data-width="95%"></div></div>
+                        </div>
+                        <div class="skill-card tilt-card">
+                            <div class="skill-top"><span class="skill-name">AI Prompt Engineering</span><span class="skill-percent">95%</span></div>
+                            <div class="skill-bar"><div class="skill-fill" data-width="95%"></div></div>
+                        </div>
+                        <div class="skill-card tilt-card">
+                            <div class="skill-top"><span class="skill-name">SQL & Database Design</span><span class="skill-percent">90%</span></div>
+                            <div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div>
+                        </div>
+                        <div class="skill-card tilt-card">
+                            <div class="skill-top"><span class="skill-name">Python & PHP</span><span class="skill-percent">85%</span></div>
+                            <div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div>
+                        </div>
+                        <div class="skill-card tilt-card">
+                            <div class="skill-top"><span class="skill-name">Mobile App Dev</span><span class="skill-percent">80%</span></div>
+                            <div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+        <div class="section-container">
+            <div class="section-header reveal-up">
+                <span class="section-tag">02. Portfolio</span>
+                <h2 class="section-title text-gradient">Featured Projects</h2>
+            </div>
+            
+            <div class="projects-grid reveal-up">
+                <div class="project-card tilt-card">
+                    <div class="project-image"><div class="project-placeholder ph-1"></div></div>
+                    <div class="project-body">
+                        <h3 class="project-title">HealthTrack</h3>
+                        <p class="project-desc">A complete, responsive web application focused on health tracking, built and deployed via GitHub.</p>
+                        <div class="project-tech"><span class="tech-tag">JavaScript</span><span class="tech-tag">CSS</span><span class="tech-tag">HTML</span></div>
+                    </div>
+                </div>
+                <div class="project-card tilt-card">
+                    <div class="project-image"><div class="project-placeholder ph-2"></div></div>
+                    <div class="project-body">
+                        <h3 class="project-title">Fyntrica Collection</h3>
+                        <p class="project-desc">A dynamic, server-side e-commerce catalog designed for a premium perfume brand, featuring structured database integration.</p>
+                        <div class="project-tech"><span class="tech-tag">PHP</span><span class="tech-tag">SQL</span><span class="tech-tag">Local Server</span></div>
+                    </div>
+                </div>
+                <div class="project-card tilt-card">
+                    <div class="project-image"><div class="project-placeholder ph-3"></div></div>
+                    <div class="project-body">
+                        <h3 class="project-title">Iqra Alumni Web Layouts</h3>
+                        <p class="project-desc">Responsive web layout structures developed and managed within an Ubuntu system environment using VS Code.</p>
+                        <div class="project-tech"><span class="tech-tag">Bootstrap</span><span class="tech-tag">HTML/CSS</span><span class="tech-tag">Ubuntu</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section">
+        <div class="section-container">
+            <div class="section-header reveal-up">
+                <span class="section-tag">03. Timeline</span>
+                <h2 class="section-title text-gradient">Experience</h2>
+            </div>
+            <div class="timeline reveal-up">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card tilt-card">
+                        <span class="timeline-date">Oct 2025 - Dec 2025</span>
+                        <h3 class="timeline-title">Data Analytics Intern</h3>
+                        <p class="timeline-org">Fluxxion.dev</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-card tilt-card">
+                        <span class="timeline-date">2024 - Present</span>
+                        <h3 class="timeline-title">IT & Freelancing Trainee</h3>
+                        <p class="timeline-org">Honhaar Jawan & Kamyab Freelancer Programs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="section-container">
+            <div class="section-header reveal-up">
+                <span class="section-tag">04. Connect</span>
+                <h2 class="section-title text-gradient">Get In Touch</h2>
+            </div>
+            
+            <div class="contact-grid reveal-up">
+                <div>
+                    <p class="contact-lead">Currently open to new projects, collaborations, and opportunities. Feel free to reach out!</p>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <span class="contact-label">Location</span>
+                            <span class="contact-value">Pākpattan, Pakistan</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <span class="contact-label">Email</span>
+                            <!-- EMAIL YAHAN ADD KI HAI -->
+                            <a href="mailto:hashmihouse70@gmail.com" class="contact-value" style="text-decoration: none;">hashmihouse70@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="social-icons">
+                        <a href="https://github.com/Ayesh-24" target="_blank" class="social-icon" title="GitHub">GH</a>
+                        <!-- LINKEDIN LINK YAHAN ADD KIYA HAI -->
+                        <a href="https://www.linkedin.com/in/ayesha-madni-5953a8302?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="social-icon" title="LinkedIn">IN</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-glow"></div>
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ayesha Madni. Built with <span class="heart">♥</span> and VS Code.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script File Link -->
+    <script src="script.js"></script>
+</body>
+</html>
