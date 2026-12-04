@@ -1,268 +1,396 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ayesha Madni | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Naye Attractive Features Ka Custom CSS -->
-    <style>
-        .profile-pulse {
-            animation: neonPulse 2s infinite alternate;
-            border-radius: var(--radius-lg);
-            border: 2px solid var(--neon-blue);
-        }
-        @keyframes neonPulse {
-            0% { box-shadow: 0 0 10px rgba(0, 217, 255, 0.2), 0 0 20px rgba(0, 217, 255, 0.2); }
-            100% { box-shadow: 0 0 25px rgba(0, 217, 255, 0.8), 0 0 50px rgba(168, 85, 247, 0.6); }
-        }
-        .tilt-card {
-            transition: transform 0.1s ease, box-shadow 0.1s ease;
-            transform-style: preserve-3d;
-        }
-        .contact-value:hover { text-shadow: 0 0 10px var(--neon-blue); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayesha Madni — Web Developer, AI Specialist & Graphic Designer</title>
+<meta name="description" content="Portfolio of Ayesha Madni — programmer, web developer, AI agent specialist and graphic designer from Pakistan.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root{ --ink:#f2f4f8; --muted:#9aa3b2; --blue:#2f6bff; --dress:#4A67AB; --green:#7BA86A; --beige:#C9B99A; --card:#1d2129; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Inter',sans-serif; background:#14171b; color:var(--ink); overflow-x:hidden; }
+  a{ color:inherit; text-decoration:none; }
+  /* ---------- HERO ---------- */
+  .hero{ position:relative; min-height:100vh; background:radial-gradient(1200px 700px at 50% 42%, #232830 0%, #14171b 60%); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .nav{ position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; padding:26px 40px; z-index:5; }
+  .logo{ font-family:'Playfair Display',serif; font-size:22px; letter-spacing:.5px; }
+  .logo b{ color:var(--green); }
+  .nav-right{ display:flex; gap:10px; align-items:center; }
+  .pill-white{ background:#fff; color:#111; border-radius:999px; padding:9px 18px; font-size:13px; font-weight:600; }
+  .pill-blue{ background:var(--blue); color:#fff; border-radius:999px; padding:10px 22px; font-size:13px; font-weight:700; box-shadow:0 6px 24px rgba(47,107,255,.45); display:inline-block; }
+  .scene{ position:relative; width:1280px; height:700px; perspective:1600px; flex:none; }
+  .ring{ position:absolute; inset:0; transform-style:preserve-3d; }
+  .ring-a{ animation:spinA 60s linear infinite; }
+  .ring-b{ animation:spinB 44s linear infinite; }
+  @keyframes spinA{ from{ transform:rotateX(-11deg) rotateY(0deg);} to{ transform:rotateX(-11deg) rotateY(360deg);} }
+  @keyframes spinB{ from{ transform:rotateX(9deg) rotateY(360deg);} to{ transform:rotateX(9deg) rotateY(0deg);} }
+  .panel{ position:absolute; left:50%; top:50%; border-radius:14px; overflow:hidden; backface-visibility:hidden; box-shadow:0 18px 50px rgba(0,0,0,.55); border:1px solid rgba(255,255,255,.14); }
+  .ring-a .panel{ width:220px; height:142px; margin:-71px 0 0 -110px; }
+  .ring-b .panel{ width:186px; height:120px; margin:-60px 0 0 -93px; }
+  .panel img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .panel .tag{ position:absolute; left:10px; bottom:10px; background:rgba(10,12,16,.72); padding:5px 10px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.4px; }
+  .card-grad{ width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:24px; text-align:center; padding:12px; }
+  .ring-b .card-grad{ font-size:20px; }
+  .headline{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; z-index:10; pointer-events:none; transform:translateY(-14px); }
+  .headline::before{ content:''; position:absolute; left:50%; top:50%; width:820px; height:400px; transform:translate(-50%,-50%); background:radial-gradient(ellipse at center, rgba(20,23,27,.94) 0%, rgba(20,23,27,.8) 45%, rgba(20,23,27,0) 72%); border-radius:50%; z-index:-1; }
+  .headline h1{ font-family:'Playfair Display',serif; font-weight:500; font-size:64px; line-height:1.08; text-shadow:0 4px 30px rgba(0,0,0,.8); }
+  .headline h1 em{ font-style:italic; color:#cfe0ff; }
+  .headline p{ margin-top:16px; color:#c3cbda; font-size:14px; letter-spacing:2px; text-transform:uppercase; text-shadow:0 2px 14px rgba(0,0,0,.9); }
+  .side{ position:absolute; top:50%; transform:translateY(-50%); width:200px; font-size:12.5px; line-height:1.7; color:var(--muted); z-index:4; }
+  .side.left{ left:36px; } .side.right{ right:36px; text-align:right; }
+  .scroll-hint{ position:absolute; left:40px; bottom:34px; font-size:13px; z-index:5; display:flex; gap:10px; align-items:center; }
+  .scroll-hint .dot{ width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 12px var(--green); }
+  .pills{ position:absolute; right:40px; bottom:30px; display:flex; gap:8px; z-index:5; flex-wrap:wrap; justify-content:flex-end; }
+  .pills a{ border:1px solid rgba(255,255,255,.25); border-radius:999px; padding:8px 16px; font-size:12px; font-weight:600; background:rgba(255,255,255,.05); }
+  /* ---------- SECTIONS COMMON ---------- */
+  section{ padding:90px 20px; }
+  .wrap{ max-width:1180px; margin:0 auto; }
+  h2.title{ font-family:'Playfair Display',serif; font-weight:500; font-size:44px; text-align:center; }
+  .sub{ color:var(--muted); margin-top:10px; font-size:14px; letter-spacing:2px; text-transform:uppercase; text-align:center; }
+  /* ---------- WORK GALLERY ---------- */
+  .gallery{ position:relative; background:radial-gradient(1000px 600px at 50% 30%, #1d4ed8 0%, #0b2a6b 45%, #06163d 100%); overflow:hidden; padding-bottom:70px; }
+  .gallery .sub{ color:#bcd2ff; }
+  .stage{ position:relative; margin-top:56px; perspective:1500px; perspective-origin:50% 38%; transform-origin:top center; }
+  .floor{ position:absolute; left:50%; bottom:-90px; width:1900px; height:460px; margin-left:-950px; background:linear-gradient(to top, rgba(90,165,255,.5) 0%, rgba(90,165,255,.18) 45%, rgba(90,165,255,0) 78%); transform:rotateX(63deg); transform-origin:bottom center; pointer-events:none; }
+  .wall-scene{ position:relative; height:410px; transform-style:preserve-3d; }
+  .wall3d{ position:absolute; inset:0; transform-style:preserve-3d; animation:sway 16s ease-in-out infinite alternate; }
+  @keyframes sway{ from{ transform:translateZ(-900px) rotateY(-5deg);} to{ transform:translateZ(-900px) rotateY(5deg);} }
+  .wcard{ position:absolute; left:50%; top:10px; width:232px; margin-left:-116px; border-radius:16px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.2); background:#0e1e46; backface-visibility:hidden; }
+  .wcard img{ width:100%; height:150px; object-fit:cover; display:block; }
+  .wcard .grad{ height:150px; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:26px; }
+  .wcard .meta{ padding:14px; }
+  .wcard .meta h3{ font-size:16px; } .wcard .meta p{ font-size:12px; color:#a9c0f5; margin-top:5px; line-height:1.5; }
+  .wcard .meta a{ display:inline-block; margin-top:8px; color:#7db4ff; font-size:12px; font-weight:700; }
+  .gallery .avatar{ margin-top:-40px; }
+  .avatar{ position:relative; z-index:4; margin:44px auto 0; width:230px; height:230px; border-radius:50%; overflow:hidden; border:3px solid rgba(160,200,255,.8); box-shadow:0 0 60px rgba(80,160,255,.55); background:#f5f1e8; }
+  .avatar img{ width:100%; height:100%; object-fit:cover; object-position:top center; }
+  .avatar-cap{ margin-top:16px; font-family:'Playfair Display',serif; font-size:20px; font-style:italic; color:#dbe9ff; text-align:center; }
+  /* ---------- PROJECTS ---------- */
+  .projects{ background:#14171b; }
+  .grid{ margin-top:50px; display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+  .pcard{ background:var(--card); border:1px solid rgba(255,255,255,.1); border-radius:16px; overflow:hidden; }
+  .pcard img{ width:100%; height:190px; object-fit:cover; display:block; }
+  .pcard .grad{ height:190px; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:30px; }
+  .pcard .meta{ padding:18px; }
+  .pcard .meta h3{ font-size:18px; }
+  .pcard .meta p{ font-size:13px; color:var(--muted); margin-top:6px; line-height:1.6; }
+  .pcard .meta .stack{ margin-top:10px; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--green); font-weight:700; }
+  .pcard .meta a{ display:inline-block; margin-top:12px; color:#7db4ff; font-size:13px; font-weight:700; }
+  /* ---------- GRAPHIC DESIGN ---------- */
+  .design{ background:radial-gradient(1000px 600px at 50% 10%, #262b33 0%, #14171b 55%); }
+  .filters{ margin-top:34px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .filters button{ border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.05); color:var(--ink); border-radius:999px; padding:9px 18px; font-size:12.5px; font-weight:600; cursor:pointer; font-family:'Inter',sans-serif; }
+  .filters button.active{ background:var(--blue); border-color:var(--blue); }
+  .posters{ margin-top:40px; display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:20px; }
+  .poster{ border-radius:14px; overflow:hidden; background:var(--card); border:1px solid rgba(255,255,255,.12); box-shadow:0 16px 40px rgba(0,0,0,.45); }
+  .poster img{ width:100%; height:280px; object-fit:cover; display:block; }
+  .poster .meta{ padding:12px 14px; } .poster .meta h3{ font-size:14.5px; } .poster .meta p{ font-size:11.5px; color:var(--muted); margin-top:3px; }
+  .design-row{ margin-top:56px; display:flex; gap:26px; align-items:center; flex-wrap:wrap; justify-content:center; }
+  .design-row .avatar{ margin:0; width:200px; height:200px; }
+  .design-note{ max-width:520px; }
+  .design-note h3{ font-family:'Playfair Display',serif; font-size:26px; font-weight:500; }
+  .design-note p{ color:var(--muted); font-size:14px; line-height:1.8; margin-top:10px; }
+  .design-note .pill-blue{ margin-top:18px; }
+  /* ---------- AI VIDEO ---------- */
+  .video{ background:radial-gradient(900px 500px at 50% 30%, #3b0764 0%, #170a2e 55%, #0d0618 100%); text-align:center; }
+  .video .sub{ color:#d8b4fe; }
+  .video .intro{ max-width:640px; margin:20px auto 0; color:#cdbcf0; font-size:15px; line-height:1.8; }
+  .videos{ margin-top:48px; display:flex; gap:22px; flex-wrap:wrap; justify-content:center; }
+  .vcard{ width:250px; border-radius:14px; overflow:hidden; background:#1d1230; border:1px solid rgba(216,180,254,.25); box-shadow:0 20px 50px rgba(0,0,0,.5); text-decoration:none; color:var(--ink); display:block; text-align:left; }
+  .vcard .thumb{ position:relative; }
+  .vcard .thumb img{ width:100%; height:180px; object-fit:cover; display:block; }
+  .vcard .play{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:56px; height:56px; border-radius:50%; background:rgba(10,12,16,.6); border:2px solid rgba(255,255,255,.85); display:flex; align-items:center; justify-content:center; }
+  .vcard .play::after{ content:''; margin-left:4px; border-left:14px solid #fff; border-top:9px solid transparent; border-bottom:9px solid transparent; }
+  .vcard .meta{ padding:13px 15px; } .vcard .meta h3{ font-size:15px; } .vcard .meta p{ font-size:12px; color:#cdbcf0; margin-top:4px; }
+  .video .visit{ display:inline-block; margin-top:48px; }
+  /* ---------- ABOUT ---------- */
+  .about{ background:#14171b; }
+  .about-row{ margin-top:50px; display:flex; gap:40px; align-items:center; flex-wrap:wrap; justify-content:center; }
+  .about .avatar{ margin:0; width:280px; height:280px; border-color:rgba(123,168,106,.8); box-shadow:0 0 50px rgba(123,168,106,.35); }
+  .about-text{ max-width:560px; }
+  .about-text h3{ font-family:'Playfair Display',serif; font-size:30px; font-weight:500; }
+  .about-text p{ color:var(--muted); font-size:14.5px; line-height:1.85; margin-top:12px; }
+  .stats{ margin-top:24px; display:flex; gap:14px; flex-wrap:wrap; }
+  .stat{ background:var(--card); border:1px solid rgba(255,255,255,.1); border-radius:12px; padding:14px 18px; text-align:center; }
+  .stat b{ font-size:22px; color:var(--green); display:block; } .stat span{ font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+  /* ---------- SERVICES ---------- */
+  .services{ background:#101317; }
+  .scard{ background:var(--card); border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:26px; }
+  .scard h3{ font-size:18px; } .scard p{ font-size:13px; color:var(--muted); margin-top:8px; line-height:1.7; }
+  .scard .price{ margin-top:14px; font-family:'Playfair Display',serif; font-size:24px; color:var(--beige); }
+  .scard a{ display:inline-block; margin-top:14px; color:#7db4ff; font-size:13px; font-weight:700; }
+  /* ---------- CERTS ---------- */
+  .certs{ background:#14171b; }
+  .cert{ background:var(--card); border:1px solid rgba(255,255,255,.1); border-left:4px solid var(--green); border-radius:10px; padding:16px 18px; }
+  .cert h3{ font-size:15px; } .cert p{ font-size:12px; color:var(--muted); margin-top:4px; }
+  /* ---------- CONTACT ---------- */
+  .contact{ background:radial-gradient(900px 500px at 50% 40%, #1d2b4d 0%, #0a1226 60%); text-align:center; }
+  .contact .avatar{ width:200px; height:200px; }
+  .links{ margin-top:40px; display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+  .links a{ border:1px solid rgba(255,255,255,.25); border-radius:999px; padding:12px 24px; font-size:14px; font-weight:600; background:rgba(255,255,255,.06); }
+  .links a.wa{ background:#1faa55; border-color:#1faa55; }
+  footer{ padding:30px 20px; text-align:center; color:var(--muted); font-size:12.5px; background:#0d0f12; }
+  @media (max-width:1500px){ .stage{ transform:scale(.9); } .wall-scene{ height:380px; } }
+  @media (max-width:1250px){ .stage{ transform:scale(.76); } .wall-scene{ height:340px; } }
+  @media (max-width:1050px){ .stage{ transform:scale(.62); } .wall-scene{ height:300px; } }
+  @media (max-width:900px){ .side{ display:none; } .headline h1{ font-size:52px; } .scene{ transform:scale(.58); } h2.title{ font-size:34px; }
+    .stage{ transform:none; perspective:none; } .floor{ display:none; } .wall-scene{ height:auto; }
+    .wall3d{ position:static; display:flex; flex-wrap:wrap; justify-content:center; gap:16px; animation:none; transform:none; }
+    .wcard{ position:static; margin:0; transform:none !important; } .gallery .avatar{ margin-top:36px; } }
+  @media (max-width:560px){ .scene{ transform:scale(.46); } .headline h1{ font-size:76px; } .headline p{ font-size:22px; } .nav{ padding:20px; } .scroll-hint{ left:50%; transform:translateX(-50%); bottom:82px; white-space:nowrap; } .pills{ left:16px; right:16px; justify-content:center; bottom:24px; } .pills a{ padding:7px 12px; font-size:11px; } }
+</style>
 </head>
 <body>
 
-    <!-- Cursor Glow & Scroll Progress -->
-    <div class="cursor-glow"></div>
-    <div class="scroll-progress" id="scrollProgress"></div>
-
-    <!-- Preloader -->
-    <div class="loader" id="loader">
-        <div class="loader-inner">
-            <div class="loader-ring"></div>
-            <div class="loader-text">SYSTEM INITIALIZING...</div>
-        </div>
+<!-- HERO -->
+<section class="hero">
+  <div class="nav">
+    <div class="logo">Ayesha<b>.</b>Madni</div>
+    <div class="nav-right"><span class="pill-white">EN / اردو</span><a class="pill-blue" href="#contact">Hire Me</a></div>
+  </div>
+  <div class="scene">
+    <div class="ring ring-a" id="ringA"></div>
+    <div class="ring ring-b" id="ringB"></div>
+    <div class="headline">
+      <h1>I'm Ayesha.<br><em>A web developer.</em></h1>
+      <p>Programmer · AI Agent Specialist · Graphic Designer</p>
     </div>
+  </div>
+  <p class="side left">I build modern websites, AI tools and complete web apps — from design to deployment.</p>
+  <p class="side right">Based in Pakistan. Working with clients worldwide on Fiverr, Upwork &amp; Guru.</p>
+  <div class="scroll-hint"><span class="dot"></span> Scroll to step into my work</div>
+  <div class="pills"><a href="#work">Work</a><a href="#design">Design</a><a href="#video">AI Video</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+</section>
 
-    <!-- Navbar -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#home" class="logo"><span class="logo-bracket">{</span> <span class="logo-accent">Ayesha</span> <span class="logo-bracket">}</span></a>
-            <div class="nav-links" id="navLinks">
-                <a href="#home" class="nav-link active">Home</a>
-                <a href="#about" class="nav-link">About</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#contact" class="nav-link">Contact</a>
-            </div>
-            <button class="hamburger" id="hamburger">
-                <span></span><span></span><span></span>
-            </button>
+<!-- WORK GALLERY -->
+<section class="gallery" id="work">
+  <div class="wrap">
+    <h2 class="title">Step into my work</h2>
+    <p class="sub">Selected projects</p>
+    <div class="stage">
+      <div class="floor"></div>
+      <div class="wall-scene">
+        <div class="wall3d">
+          <div class="wcard" style="transform:rotateY(-48deg) translateZ(900px)"><div class="grad" style="background:linear-gradient(135deg,#0c4a6e,#0284c7)">HealthTrack</div><div class="meta"><h3>HealthTrack</h3><p>Health tracking web app with a clean, modern dashboard</p><a href="https://healthtrack-rouge-nu.vercel.app" target="_blank">Visit live →</a></div></div>
+          <div class="wcard" style="transform:rotateY(-32deg) translateZ(900px)"><div class="grad" style="background:linear-gradient(135deg,#052e16,#16a34a)">MediGuide</div><div class="meta"><h3>MediGuide</h3><p>Symptom-based health guidance Android app — Gemini AI</p></div></div>
+          <div class="wcard" style="transform:rotateY(-16deg) translateZ(900px)"><img src="assets/proj-buildsync.png"><div class="meta"><h3>BuildSync AI</h3><p>AI construction management platform — Next.js + MongoDB + Gemini</p><a href="https://buildsync-ai.vercel.app" target="_blank">Visit live →</a></div></div>
+          <div class="wcard" style="transform:rotateY(0deg) translateZ(900px)"><img src="assets/proj-makaanly.png"><div class="meta"><h3>Makaanly</h3><p>Real estate marketplace with Android app — React + Node + MongoDB</p><a href="https://makaanly.vercel.app" target="_blank">Visit live →</a></div></div>
+          <div class="wcard" style="transform:rotateY(16deg) translateZ(900px)"><img src="assets/proj-moxi.png"><div class="meta"><h3>Moxi</h3><p>Clothing e-commerce store — Next.js + Turso database</p><a href="https://moxi-iota.vercel.app" target="_blank">Visit live →</a></div></div>
+          <div class="wcard" style="transform:rotateY(32deg) translateZ(900px)"><div class="grad" style="background:linear-gradient(135deg,#3b0764,#a21caf)">Nexora AI</div><div class="meta"><h3>Nexora AI</h3><p>AI tools platform for students &amp; freelancers — 6 AI tools</p><a href="https://nexora-ai-sigma-drab.vercel.app" target="_blank">Visit live →</a></div></div>
+          <div class="wcard" style="transform:rotateY(48deg) translateZ(900px)"><div class="grad" style="background:linear-gradient(135deg,#111827,#b45309)">Fyntrica</div><div class="meta"><h3>Fyntrica</h3><p>Perfume store with 16 fragrances — elegant shopping experience</p><a href="https://fyntrica.vercel.app" target="_blank">Visit live →</a></div></div>
         </div>
-    </nav>
+      </div>
+    </div>
+    <div class="avatar"><img src="assets/char-wave.png"></div>
+    <p class="avatar-cap">“Let me show you around.”</p>
+  </div>
+</section>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-grid-overlay"></div>
-        <div class="hero-container">
-            <div class="hero-content reveal-left">
-                <div class="hero-eyebrow">
-                    <div class="status-dot"></div> READY FOR NEW PROJECTS
-                </div>
-                <h1 class="hero-title">
-                    <span class="hero-hello">Hello, I'm</span>
-                    <span class="hero-name">Ayesha Madni</span>
-                </h1>
-                <div class="hero-subtitle">
-                    <span class="typed-text" id="typedText"></span><span class="typed-cursor">|</span>
-                </div>
-                <p class="hero-desc">
-                    I bridge the gap between code and creativity. Specializing in full-stack web environments, mobile app development, and ultra-photorealistic AI video generation.
-                </p>
-                <div class="hero-cta">
-                    <a href="#projects" class="btn btn-primary ripple">Explore My Work</a>
-                    <a href="https://github.com/Ayesh-24" target="_blank" class="btn btn-outline ripple">GitHub Profile</a>
-                </div>
-            </div>
-            
-            <div class="hero-visual reveal-right">
-                <div class="hero-orb">
-                    <div class="orb-ring orb-ring-1"></div>
-                    <div class="orb-ring orb-ring-2"></div>
-                    <div class="orb-ring orb-ring-3"></div>
-                    <div class="orb-core">
-                        <span class="orb-icon">AM</span>
-                    </div>
-                    <div class="orb-chip chip-1">HTML/CSS</div>
-                    <div class="orb-chip chip-2">Python & PHP</div>
-                    <div class="orb-chip chip-3">SQL</div>
-                    <div class="orb-chip chip-4">AI Gen</div>
-                    <div class="orb-chip chip-5">Mobile Apps</div>
-                </div>
-            </div>
+<!-- PROJECTS -->
+<section class="projects">
+  <div class="wrap">
+    <h2 class="title">Web Projects</h2>
+    <p class="sub">Built · Deployed · Live</p>
+    <div class="grid">
+      <div class="pcard"><img src="assets/proj-buildsync.png"><div class="meta"><h3>BuildSync AI</h3><p>AI-powered construction project management — budgets, materials, workers, daily logs, AI reports &amp; risk alerts.</p><p class="stack">Next.js · TypeScript · MongoDB · Gemini</p><a href="https://buildsync-ai.vercel.app" target="_blank">Visit live →</a></div></div>
+      <div class="pcard"><img src="assets/proj-makaanly.png"><div class="meta"><h3>Makaanly</h3><p>Real estate marketplace for Pakpattan — houses, plots, shops &amp; offices, verified agents, photo listings, Android app.</p><p class="stack">React · Node · Express · MongoDB</p><a href="https://makaanly.vercel.app" target="_blank">Visit live →</a></div></div>
+      <div class="pcard"><img src="assets/proj-moxi.png"><div class="meta"><h3>Moxi</h3><p>Clothing e-commerce store with product catalog, cart and checkout.</p><p class="stack">Next.js · Turso</p><a href="https://moxi-iota.vercel.app" target="_blank">Visit live →</a></div></div>
+      <div class="pcard"><div class="grad" style="background:linear-gradient(135deg,#3b0764,#a21caf)">Nexora AI</div><div class="meta"><h3>Nexora AI</h3><p>AI platform for students &amp; freelancers — idea generator, content creator, code assistant, project planner &amp; more.</p><p class="stack">Next.js · Gemini AI</p><a href="https://nexora-ai-sigma-drab.vercel.app" target="_blank">Visit live →</a></div></div>
+      <div class="pcard"><div class="grad" style="background:linear-gradient(135deg,#111827,#b45309)">Fyntrica</div><div class="meta"><h3>Fyntrica</h3><p>Perfume store with 16 fragrances — elegant product showcase and shopping experience.</p><p class="stack">Web Store · UI Design</p><a href="https://fyntrica.vercel.app" target="_blank">Visit live →</a></div></div>
+      <div class="pcard"><div class="grad" style="background:linear-gradient(135deg,#0c4a6e,#0284c7)">HealthTrack</div><div class="meta"><h3>HealthTrack</h3><p>Health tracking web app with a clean, modern dashboard.</p><p class="stack">Web App · Dashboard UI</p><a href="https://healthtrack-rouge-nu.vercel.app" target="_blank">Visit live →</a></div></div>
+      <div class="pcard"><div class="grad" style="background:linear-gradient(135deg,#052e16,#16a34a)">MediGuide</div><div class="meta"><h3>MediGuide (Android)</h3><p>Symptom-based health guidance app — AI analysis, doctor finder, English/Urdu, voice input. BS IT final-year project.</p><p class="stack">Android · Firebase · Gemini AI</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GRAPHIC DESIGN -->
+<section class="design" id="design">
+  <div class="wrap">
+    <h2 class="title">Graphic Design</h2>
+    <p class="sub">Posters · Apparel · Branding · Magazine · Canva</p>
+    <div class="filters">
+      <button class="active" data-f="all">All Designs</button>
+      <button data-f="poster">Posters &amp; Social</button>
+      <button data-f="apparel">Apparel</button>
+      <button data-f="brand">Branding &amp; Magazine</button>
+    </div>
+    <div class="posters" id="posters"></div>
+    <div class="design-row">
+      <div class="avatar"><img src="assets/char-laptop.png"></div>
+      <div class="design-note">
+        <h3>Designs that sell.</h3>
+        <p>Alongside development, I design posters, social media posts, apparel graphics, brand identities and magazine layouts in Canva — the same work I deliver to clients on Fiverr.</p>
+        <a class="pill-blue" href="https://www.fiverr.com/ashu1239/design-professional-social-media-posts-and-canva-graphics-for-your-brand" target="_blank">Order on Fiverr</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI VIDEO MAKER -->
+<section class="video" id="video">
+  <div class="wrap">
+    <h2 class="title">AI Video Maker</h2>
+    <p class="sub">Fireworks Magic · Facebook</p>
+    <p class="intro">I create AI-generated fireworks videos for my Facebook page Fireworks Magic — new videos every day.</p>
+    <div class="videos">
+      <a class="vcard" href="https://www.facebook.com/reel/1439992984802648/" target="_blank" rel="noopener"><div class="thumb"><img src="assets/video-1.jpg"><span class="play"></span></div><div class="meta"><h3>Magical Firework Crown</h3><p>170K views</p></div></a>
+      <a class="vcard" href="https://www.facebook.com/reel/1730395672225905/" target="_blank" rel="noopener"><div class="thumb"><img src="assets/video-2.jpg"><span class="play"></span></div><div class="meta"><h3>Magical Firework Swan</h3><p>95K views</p></div></a>
+      <a class="vcard" href="https://www.facebook.com/reel/4544196092515026/" target="_blank" rel="noopener"><div class="thumb"><img src="assets/video-3.jpg"><span class="play"></span></div><div class="meta"><h3>Magical Firework Heart Lock and Key</h3><p>82K views</p></div></a>
+      <a class="vcard" href="https://www.facebook.com/reel/1153670183911554/" target="_blank" rel="noopener"><div class="thumb"><img src="assets/video-4.jpg"><span class="play"></span></div><div class="meta"><h3>Magical Firework Double Heart</h3><p>16K views</p></div></a>
+    </div>
+    <a class="pill-blue visit" href="https://www.facebook.com/people/Fireworks-Magic/61594969091105/" target="_blank" rel="noopener">Visit Fireworks Magic on Facebook</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <h2 class="title">About Me</h2>
+    <p class="sub">Ayesha Madni · Pakpattan, Pakistan</p>
+    <div class="about-row">
+      <div class="avatar"><img src="assets/char-front.png"></div>
+      <div class="about-text">
+        <h3>Programmer, designer &amp; AI specialist.</h3>
+        <p>I'm Ayesha Madni, a BS IT student and freelance developer from Pakpattan, Pakistan. I build complete web applications — from UI design to database to deployment — and set up AI agents and automations for businesses.</p>
+        <p>I'm also a graphic designer: posters, social media designs, apparel graphics and brand identities. And I create AI videos for social media. One person, complete digital package.</p>
+        <div class="stats">
+          <div class="stat"><b>7+</b><span>Live Projects</span></div>
+          <div class="stat"><b>20+</b><span>Designs</span></div>
+          <div class="stat"><b>4</b><span>Fiverr Gigs</span></div>
+          <div class="stat"><b>7</b><span>Certificates</span></div>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- About & Skills Section -->
-    <section id="about" class="section">
-        <div class="section-container">
-            <div class="section-header reveal-up">
-                <span class="section-tag">01. Background</span>
-                <h2 class="section-title text-gradient">About Me & Skills</h2>
-            </div>
-            
-            <div class="about-grid">
-                <div class="about-image-wrap reveal-left">
-                    <div class="about-image-frame">
-                        <div class="about-image-border"></div>
-                        <div class="about-image-placeholder profile-pulse">
-                            <!-- TASVEER YAHAN HAI SATH NEON GLOW KE -->
-                            <img src="Ayesha.jpeg" alt="Ayesha Madni" style="width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; border-radius: calc(var(--radius-lg) - 2px);">
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="about-content reveal-right">
-                    <h3 class="about-heading">Bridging Code & Creativity</h3>
-                    <p class="about-text">
-                        I am an ambitious IT Professional currently completing my BSIT degree. I specialize in merging technical logic with visual creativity. From structuring relational databases and managing local servers to crafting cinematic AI content with advanced prompt engineering, my goal is to build innovative and seamless digital experiences.
-                    </p>
-                    
-                    <div class="skills-grid" style="margin-top: 30px;">
-                        <!-- Skills with 3D Tilt Class -->
-                        <div class="skill-card tilt-card">
-                            <div class="skill-top"><span class="skill-name">HTML/CSS & Bootstrap</span><span class="skill-percent">95%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="95%"></div></div>
-                        </div>
-                        <div class="skill-card tilt-card">
-                            <div class="skill-top"><span class="skill-name">AI Prompt Engineering</span><span class="skill-percent">95%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="95%"></div></div>
-                        </div>
-                        <div class="skill-card tilt-card">
-                            <div class="skill-top"><span class="skill-name">SQL & Database Design</span><span class="skill-percent">90%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div>
-                        </div>
-                        <div class="skill-card tilt-card">
-                            <div class="skill-top"><span class="skill-name">Python & PHP</span><span class="skill-percent">85%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="85%"></div></div>
-                        </div>
-                        <div class="skill-card tilt-card">
-                            <div class="skill-top"><span class="skill-name">Mobile App Dev</span><span class="skill-percent">80%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- SERVICES -->
+<section class="services">
+  <div class="wrap">
+    <h2 class="title">Services</h2>
+    <p class="sub">Order on Fiverr · Upwork · Guru</p>
+    <div class="grid">
+      <div class="scard"><h3>Claude Code &amp; AI Agents</h3><p>AI agent setup, MCP servers and workflow automations for your business.</p><p class="price">from $90</p><a href="https://www.fiverr.com/ashu1239/be-your-claude-code-expert-and-set-up-ai-agents-mcp-servers-and-automations" target="_blank">Order on Fiverr →</a></div>
+      <div class="scard"><h3>Graphic Design</h3><p>Social media posts, posters and Canva graphics for your brand.</p><p class="price">from $5</p><a href="https://www.fiverr.com/ashu1239/design-professional-social-media-posts-and-canva-graphics-for-your-brand" target="_blank">Order on Fiverr →</a></div>
+      <div class="scard"><h3>AI Prompts</h3><p>Custom ChatGPT &amp; AI prompts written for your business goals.</p><p class="price">from $5</p><a href="https://www.fiverr.com/ashu1239/write-custom-chatgpt-prompts-and-ai-prompts-for-your-business" target="_blank">Order on Fiverr →</a></div>
+      <div class="scard"><h3>Excel Data Cleaning</h3><p>Clean, organize and format your spreadsheets professionally.</p><p class="price">from $15</p><a href="https://www.fiverr.com/ashu1239/clean-excel-data-and-organize-your-spreadsheets-professionally" target="_blank">Order on Fiverr →</a></div>
+    </div>
+  </div>
+</section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="section">
-        <div class="section-container">
-            <div class="section-header reveal-up">
-                <span class="section-tag">02. Portfolio</span>
-                <h2 class="section-title text-gradient">Featured Projects</h2>
-            </div>
-            
-            <div class="projects-grid reveal-up">
-                <div class="project-card tilt-card">
-                    <div class="project-image"><div class="project-placeholder ph-1"></div></div>
-                    <div class="project-body">
-                        <h3 class="project-title">HealthTrack</h3>
-                        <p class="project-desc">A complete, responsive web application focused on health tracking, built and deployed via GitHub.</p>
-                        <div class="project-tech"><span class="tech-tag">JavaScript</span><span class="tech-tag">CSS</span><span class="tech-tag">HTML</span></div>
-                    </div>
-                </div>
-                <div class="project-card tilt-card">
-                    <div class="project-image"><div class="project-placeholder ph-2"></div></div>
-                    <div class="project-body">
-                        <h3 class="project-title">Fyntrica Collection</h3>
-                        <p class="project-desc">A dynamic, server-side e-commerce catalog designed for a premium perfume brand, featuring structured database integration.</p>
-                        <div class="project-tech"><span class="tech-tag">PHP</span><span class="tech-tag">SQL</span><span class="tech-tag">Local Server</span></div>
-                    </div>
-                </div>
-                <div class="project-card tilt-card">
-                    <div class="project-image"><div class="project-placeholder ph-3"></div></div>
-                    <div class="project-body">
-                        <h3 class="project-title">Iqra Alumni Web Layouts</h3>
-                        <p class="project-desc">Responsive web layout structures developed and managed within an Ubuntu system environment using VS Code.</p>
-                        <div class="project-tech"><span class="tech-tag">Bootstrap</span><span class="tech-tag">HTML/CSS</span><span class="tech-tag">Ubuntu</span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- CERTIFICATES -->
+<section class="certs">
+  <div class="wrap">
+    <h2 class="title">Certificates</h2>
+    <p class="sub">Verified Learning</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr));">
+      <div class="cert"><h3>Data Analytics Internship</h3><p>KPMG / Fluxxion · 2026</p></div>
+      <div class="cert"><h3>Introduction to Generative AI</h3><p>Simplilearn · 2026</p></div>
+      <div class="cert"><h3>Technology Job Simulation</h3><p>Deloitte via Forage · 2026</p></div>
+      <div class="cert"><h3>Career Counseling &amp; AI Engineer Roadmap</h3><p>AIXORA Academy · 2026</p></div>
+      <div class="cert"><h3>One Million Prompters</h3><p>Dubai Future Foundation · 2026</p></div>
+      <div class="cert"><h3>AI Essentials</h3><p>Free Academy · 2026</p></div>
+      <div class="cert"><h3>AI-Powered Performance Ads</h3><p>Google Skillshop · 2026</p></div>
+    </div>
+  </div>
+</section>
 
-    <!-- Experience Section -->
-    <section class="section">
-        <div class="section-container">
-            <div class="section-header reveal-up">
-                <span class="section-tag">03. Timeline</span>
-                <h2 class="section-title text-gradient">Experience</h2>
-            </div>
-            <div class="timeline reveal-up">
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content glass-card tilt-card">
-                        <span class="timeline-date">Oct 2025 - Dec 2025</span>
-                        <h3 class="timeline-title">Data Analytics Intern</h3>
-                        <p class="timeline-org">Fluxxion.dev</p>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content glass-card tilt-card">
-                        <span class="timeline-date">2024 - Present</span>
-                        <h3 class="timeline-title">IT & Freelancing Trainee</h3>
-                        <p class="timeline-org">Honhaar Jawan & Kamyab Freelancer Programs</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="title">Let's Work Together</h2>
+    <p class="sub">Available for freelance projects</p>
+    <div class="avatar"><img src="assets/char-wave.png"></div>
+    <div class="links">
+      <a class="wa" href="https://wa.me/923348470113" target="_blank">WhatsApp</a>
+      <a href="mailto:hashmihouse70@gmail.com">Email</a>
+      <a href="https://www.fiverr.com/ashu1239" target="_blank">Fiverr</a>
+      <a href="https://github.com/Ayesh-24" target="_blank">GitHub</a>
+      <a href="https://www.guru.com/freelancers/ayesha-madni-1" target="_blank">Guru</a>
+      <a href="https://www.peopleperhour.com/freelancer/ayesha-madni-claude-code-expert-and-ai-agent-zvazxmwn" target="_blank">PeoplePerHour</a>
+      <a href="https://www.upwork.com/freelancers/~01194235f6dfffc5d9" target="_blank">Upwork</a>
+      <a href="https://www.facebook.com/share/1CkV6ogdxC/" target="_blank">Facebook</a>
+    </div>
+  </div>
+</section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section">
-        <div class="section-container">
-            <div class="section-header reveal-up">
-                <span class="section-tag">04. Connect</span>
-                <h2 class="section-title text-gradient">Get In Touch</h2>
-            </div>
-            
-            <div class="contact-grid reveal-up">
-                <div>
-                    <p class="contact-lead">Currently open to new projects, collaborations, and opportunities. Feel free to reach out!</p>
-                    <div class="contact-item">
-                        <div class="contact-icon">📍</div>
-                        <div>
-                            <span class="contact-label">Location</span>
-                            <span class="contact-value">Pākpattan, Pakistan</span>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <div class="contact-icon">📧</div>
-                        <div>
-                            <span class="contact-label">Email</span>
-                            <!-- EMAIL YAHAN ADD KI HAI -->
-                            <a href="mailto:hashmihouse70@gmail.com" class="contact-value" style="text-decoration: none;">hashmihouse70@gmail.com</a>
-                        </div>
-                    </div>
-                    <div class="social-icons">
-                        <a href="https://github.com/Ayesh-24" target="_blank" class="social-icon" title="GitHub">GH</a>
-                        <!-- LINKEDIN LINK YAHAN ADD KIYA HAI -->
-                        <a href="https://www.linkedin.com/in/ayesha-madni-5953a8302?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="social-icon" title="LinkedIn">IN</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<footer>© 2026 Ayesha Madni · Pakpattan, Pakistan · Built with passion</footer>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-glow"></div>
-        <div class="footer-container">
-            <div class="footer-bottom">
-                <p>&copy; 2026 Ayesha Madni. Built with <span class="heart">♥</span> and VS Code.</p>
-            </div>
-        </div>
-    </footer>
+<script>
+  // Hero ring
+  const items = [
+    { img:'assets/proj-buildsync.png', tag:'BuildSync AI' },
+    { grad:'linear-gradient(135deg,#3b0764,#a21caf)', name:'Nexora AI' },
+    { img:'assets/proj-makaanly.png', tag:'Makaanly' },
+    { grad:'linear-gradient(135deg,#111827,#b45309)', name:'Fyntrica' },
+    { img:'assets/proj-moxi.png', tag:'Moxi' },
+    { grad:'linear-gradient(135deg,#052e16,#16a34a)', name:'MediGuide' },
+    { grad:'linear-gradient(135deg,#0c4a6e,#0284c7)', name:'HealthTrack' },
+    { grad:'linear-gradient(135deg,#3A4F5C,#7BA86A)', name:'AI Agents' },
+  ];
+  function fillRing(el, list, R){
+    const step = 360 / list.length;
+    list.forEach((it,i)=>{
+      const d = document.createElement('div');
+      d.className = 'panel';
+      d.style.transform = `rotateY(${i*step}deg) translateZ(${R}px)`;
+      d.innerHTML = it.img ? `<img src="${it.img}"><span class="tag">${it.tag}</span>`
+                           : `<div class="card-grad" style="background:${it.grad}">${it.name}</div>`;
+      el.appendChild(d);
+    });
+  }
+  fillRing(document.getElementById('ringA'), [...items, ...items], 580);
+  fillRing(document.getElementById('ringB'), [...items.slice(3), ...items.slice(0,3), ...items.slice(0,4)], 420);
 
-    <!-- Script File Link -->
-    <script src="script.js"></script>
+  // Graphic designs
+  const designs = [
+    { img:'assets/poster-1.jpg', t:'AI Agents Poster', c:'poster', d:'Social media design — Canva' },
+    { img:'assets/poster-2.jpg', t:'Save Hours Poster', c:'poster', d:'Social media design — Canva' },
+    { img:'assets/poster-3.jpg', t:'AI Prompt Pack Cover', c:'poster', d:'Product cover design' },
+    { img:'assets/poster-4.jpg', t:'Excel Before / After', c:'poster', d:'Service showcase graphic' },
+    { img:'assets/gen-1.jpg', t:'Automate Your Business with AI', c:'poster', d:'AI marketing poster' },
+    { img:'assets/gen-5.jpg', t:'Café Promo Poster', c:'poster', d:'Social media design' },
+    { img:'assets/tee-1.jpg', t:'Spider Hero Tee', c:'apparel', d:'Apparel / t-shirt design' },
+    { img:'assets/tee-2.jpg', t:'Warrior Woman Tee', c:'apparel', d:'Apparel / t-shirt design' },
+    { img:'assets/tee-3.jpg', t:'Dark Knight Sweatshirt', c:'apparel', d:'Apparel design' },
+    { img:'assets/tee-4.jpg', t:'Red Hero Tee', c:'apparel', d:'Apparel / t-shirt design' },
+    { img:'assets/tee-5.jpg', t:'Strawberry Sweatshirt', c:'apparel', d:'Apparel design' },
+    { img:'assets/tee-6.jpg', t:'Barcode Sweatshirt', c:'apparel', d:'Apparel design' },
+    { img:'assets/tee-7.jpg', t:'Spider Sweatshirt', c:'apparel', d:'Apparel design' },
+    { img:'assets/gen-3.jpg', t:'Golden Hour Tee', c:'apparel', d:'Apparel / t-shirt design' },
+    { img:'assets/gen-6.jpg', t:'Typography Sweatshirt', c:'apparel', d:'Sweatshirt design' },
+    { img:'assets/design-1.jpg', t:'DAZORA Brand Poster', c:'brand', d:'Fashion branding' },
+    { img:'assets/design-2.jpg', t:'DAZORA Fabric Poster', c:'brand', d:'Fashion branding' },
+    { img:'assets/design-3.jpg', t:'Har Rang Mein Khoobsurati', c:'brand', d:'Fashion branding' },
+    { img:'assets/design-4.jpg', t:'ALEX Logo', c:'brand', d:'Logo design' },
+    { img:'assets/design-5.jpg', t:'ALEX Fashion Poster', c:'brand', d:'Fashion poster' },
+    { img:'assets/design-6.jpg', t:'ALEX New Drop', c:'brand', d:'Fashion poster' },
+    { img:'assets/design-7.jpg', t:'A Little Something Sweet', c:'brand', d:'Magazine contents page' },
+    { img:'assets/design-8.jpg', t:'Lemon Meringue Tart', c:'brand', d:'Magazine page design' },
+    { img:'assets/design-9.jpg', t:'The Glossy Finish', c:'brand', d:'Magazine page design' },
+    { img:'assets/gen-2.jpg', t:'VELMARA Fashion', c:'brand', d:'Fashion poster' },
+    { img:'assets/gen-4.jpg', t:'The Art of Coffee', c:'brand', d:'Magazine page design' },
+  ];
+  const box = document.getElementById('posters');
+  function render(f){
+    box.innerHTML = '';
+    designs.filter(x => f==='all' || x.c===f).forEach(x=>{
+      const d = document.createElement('div');
+      d.className = 'poster';
+      d.innerHTML = `<img src="${x.img}" loading="lazy"><div class="meta"><h3>${x.t}</h3><p>${x.d}</p></div>`;
+      box.appendChild(d);
+    });
+  }
+  render('all');
+  document.querySelectorAll('.filters button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      render(b.dataset.f);
+    });
+  });
+</script>
 </body>
 </html>
