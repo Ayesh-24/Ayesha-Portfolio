@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ayesha Madni — Web Developer, AI Specialist & Graphic Designer</title>
 <meta name="description" content="Portfolio of Ayesha Madni — programmer, web developer, AI agent specialist and graphic designer from Pakistan.">
+<meta name="theme-color" content="#0a2a8f">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="canonical" href="https://ayesha-portfolio-three-pi.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ayesha Madni — Web Developer, AI Specialist & Graphic Designer">
+<meta property="og:description" content="Portfolio of Ayesha Madni — programmer, web developer, AI agent specialist and graphic designer from Pakistan.">
+<meta property="og:url" content="https://ayesha-portfolio-three-pi.vercel.app/">
+<meta property="og:image" content="https://ayesha-portfolio-three-pi.vercel.app/assets/proj-buildsync.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
@@ -13,32 +23,26 @@
   body{ font-family:'Inter',sans-serif; background:#14171b; color:var(--ink); overflow-x:hidden; }
   a{ color:inherit; text-decoration:none; }
   /* ---------- HERO ---------- */
-  .hero{ position:relative; min-height:100vh; background:radial-gradient(1200px 700px at 50% 42%, #232830 0%, #14171b 60%); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .hero{ position:relative; min-height:100vh; padding:0; background:radial-gradient(1300px 850px at 50% 44%, #2f6bff 0%, #1446d8 34%, #0a2a8f 62%, #04124d 100%); display:flex; align-items:center; justify-content:center; overflow:hidden; }
   .nav{ position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center; padding:26px 40px; z-index:5; }
   .logo{ font-family:'Playfair Display',serif; font-size:22px; letter-spacing:.5px; }
   .logo b{ color:var(--green); }
   .nav-right{ display:flex; gap:10px; align-items:center; }
   .pill-white{ background:#fff; color:#111; border-radius:999px; padding:9px 18px; font-size:13px; font-weight:600; }
   .pill-blue{ background:var(--blue); color:#fff; border-radius:999px; padding:10px 22px; font-size:13px; font-weight:700; box-shadow:0 6px 24px rgba(47,107,255,.45); display:inline-block; }
-  .scene{ position:relative; width:1280px; height:700px; perspective:1600px; flex:none; }
-  .ring{ position:absolute; inset:0; transform-style:preserve-3d; }
-  .ring-a{ animation:spinA 60s linear infinite; }
-  .ring-b{ animation:spinB 44s linear infinite; }
-  @keyframes spinA{ from{ transform:rotateX(-11deg) rotateY(0deg);} to{ transform:rotateX(-11deg) rotateY(360deg);} }
-  @keyframes spinB{ from{ transform:rotateX(9deg) rotateY(360deg);} to{ transform:rotateX(9deg) rotateY(0deg);} }
-  .panel{ position:absolute; left:50%; top:50%; border-radius:14px; overflow:hidden; backface-visibility:hidden; box-shadow:0 18px 50px rgba(0,0,0,.55); border:1px solid rgba(255,255,255,.14); }
-  .ring-a .panel{ width:220px; height:142px; margin:-71px 0 0 -110px; }
-  .ring-b .panel{ width:186px; height:120px; margin:-60px 0 0 -93px; }
+  .scene{ position:relative; width:1280px; height:700px; perspective:1600px; flex:none; transform:scale(calc(var(--sceneScale,1) * var(--zoom,1))); will-change:transform,opacity; }
+  .ring{ position:absolute; left:50%; top:50%; width:0; height:0; will-change:transform; animation:ringSpin 80s linear infinite; }
+  @keyframes ringSpin{ from{ transform:rotateX(7deg) rotate(0deg);} to{ transform:rotateX(7deg) rotate(360deg);} }
+  .panel{ position:absolute; left:0; top:0; width:108px; height:96px; margin:-48px 0 0 -54px; border-radius:12px; overflow:hidden; box-shadow:0 12px 36px rgba(2,10,50,.55), 0 0 0 1px rgba(150,195,255,.4), 0 0 18px rgba(90,160,255,.35); }
   .panel img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .panel .tag{ position:absolute; left:10px; bottom:10px; background:rgba(10,12,16,.72); padding:5px 10px; border-radius:999px; font-size:11px; font-weight:700; letter-spacing:.4px; }
-  .card-grad{ width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:24px; text-align:center; padding:12px; }
-  .ring-b .card-grad{ font-size:20px; }
+  .panel .tag{ position:absolute; left:7px; bottom:7px; background:rgba(4,14,50,.72); padding:4px 8px; border-radius:999px; font-size:10px; font-weight:700; letter-spacing:.3px; }
+  .card-grad{ width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:17px; text-align:center; padding:10px; }
   .headline{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; z-index:10; pointer-events:none; transform:translateY(-14px); }
-  .headline::before{ content:''; position:absolute; left:50%; top:50%; width:820px; height:400px; transform:translate(-50%,-50%); background:radial-gradient(ellipse at center, rgba(20,23,27,.94) 0%, rgba(20,23,27,.8) 45%, rgba(20,23,27,0) 72%); border-radius:50%; z-index:-1; }
+  .headline::before{ content:''; position:absolute; left:50%; top:50%; width:820px; height:400px; transform:translate(-50%,-50%); background:radial-gradient(ellipse at center, rgba(3,14,64,.92) 0%, rgba(3,14,64,.78) 45%, rgba(3,14,64,0) 72%); border-radius:50%; z-index:-1; }
   .headline h1{ font-family:'Playfair Display',serif; font-weight:500; font-size:64px; line-height:1.08; text-shadow:0 4px 30px rgba(0,0,0,.8); }
   .headline h1 em{ font-style:italic; color:#cfe0ff; }
   .headline p{ margin-top:16px; color:#c3cbda; font-size:14px; letter-spacing:2px; text-transform:uppercase; text-shadow:0 2px 14px rgba(0,0,0,.9); }
-  .side{ position:absolute; top:50%; transform:translateY(-50%); width:200px; font-size:12.5px; line-height:1.7; color:var(--muted); z-index:4; }
+  .side{ position:absolute; top:50%; transform:translateY(-50%); width:200px; font-size:12.5px; line-height:1.7; color:#b9cdf5; z-index:4; }
   .side.left{ left:36px; } .side.right{ right:36px; text-align:right; }
   .scroll-hint{ position:absolute; left:40px; bottom:34px; font-size:13px; z-index:5; display:flex; gap:10px; align-items:center; }
   .scroll-hint .dot{ width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 12px var(--green); }
@@ -52,18 +56,21 @@
   /* ---------- WORK GALLERY ---------- */
   .gallery{ position:relative; background:radial-gradient(1000px 600px at 50% 30%, #1d4ed8 0%, #0b2a6b 45%, #06163d 100%); overflow:hidden; padding-bottom:70px; }
   .gallery .sub{ color:#bcd2ff; }
-  .stage{ position:relative; margin-top:56px; perspective:1500px; perspective-origin:50% 38%; transform-origin:top center; }
-  .floor{ position:absolute; left:50%; bottom:-90px; width:1900px; height:460px; margin-left:-950px; background:linear-gradient(to top, rgba(90,165,255,.5) 0%, rgba(90,165,255,.18) 45%, rgba(90,165,255,0) 78%); transform:rotateX(63deg); transform-origin:bottom center; pointer-events:none; }
-  .wall-scene{ position:relative; height:410px; transform-style:preserve-3d; }
+  .stage{ position:relative; margin-top:56px; perspective:1400px; perspective-origin:50% 40%; transform-origin:top center; }
+  .floor{ position:absolute; left:50%; bottom:-210px; width:2400px; height:700px; margin-left:-1200px; background:radial-gradient(ellipse 55% 85% at 50% 0%, rgba(150,205,255,.55) 0%, rgba(70,140,255,.24) 42%, rgba(30,80,220,0) 68%), linear-gradient(to top, rgba(85,155,255,.5) 0%, rgba(50,110,240,.18) 45%, rgba(30,70,200,0) 72%); transform:rotateX(64deg); transform-origin:bottom center; pointer-events:none; }
+  .wall-scene{ position:relative; height:500px; transform-style:preserve-3d; will-change:transform; }
   .wall3d{ position:absolute; inset:0; transform-style:preserve-3d; animation:sway 16s ease-in-out infinite alternate; }
-  @keyframes sway{ from{ transform:translateZ(-900px) rotateY(-5deg);} to{ transform:translateZ(-900px) rotateY(5deg);} }
-  .wcard{ position:absolute; left:50%; top:10px; width:232px; margin-left:-116px; border-radius:16px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.2); background:#0e1e46; backface-visibility:hidden; }
-  .wcard img{ width:100%; height:150px; object-fit:cover; display:block; }
-  .wcard .grad{ height:150px; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:26px; }
+  @keyframes sway{ from{ transform:translateZ(-700px) rotateY(-4deg);} to{ transform:translateZ(-700px) rotateY(4deg);} }
+  .wcard{ position:absolute; left:50%; top:30px; width:270px; margin-left:-135px; border-radius:16px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.2); background:#0e1e46; backface-visibility:hidden; }
+  .wcard img{ width:100%; height:165px; object-fit:cover; display:block; }
+  .wcard .grad{ height:165px; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:28px; }
   .wcard .meta{ padding:14px; }
   .wcard .meta h3{ font-size:16px; } .wcard .meta p{ font-size:12px; color:#a9c0f5; margin-top:5px; line-height:1.5; }
   .wcard .meta a{ display:inline-block; margin-top:8px; color:#7db4ff; font-size:12px; font-weight:700; }
-  .gallery .avatar{ margin-top:-40px; }
+  .guide{ position:relative; z-index:4; width:150px; margin:-310px auto 0; animation:floaty 5s ease-in-out infinite alternate; pointer-events:none; }
+  @keyframes floaty{ from{ transform:translateY(0);} to{ transform:translateY(-8px);} }
+  .guide img{ width:100%; display:block; filter:drop-shadow(0 16px 28px rgba(0,20,80,.45)); }
+  .guide-shadow{ position:absolute; left:50%; bottom:2px; width:170px; height:30px; transform:translateX(-50%); background:radial-gradient(ellipse at center, rgba(2,16,70,.6) 0%, rgba(2,16,70,0) 70%); border-radius:50%; }
   .avatar{ position:relative; z-index:4; margin:44px auto 0; width:230px; height:230px; border-radius:50%; overflow:hidden; border:3px solid rgba(160,200,255,.8); box-shadow:0 0 60px rgba(80,160,255,.55); background:#f5f1e8; }
   .avatar img{ width:100%; height:100%; object-fit:cover; object-position:top center; }
   .avatar-cap{ margin-top:16px; font-family:'Playfair Display',serif; font-size:20px; font-style:italic; color:#dbe9ff; text-align:center; }
@@ -108,7 +115,8 @@
   /* ---------- ABOUT ---------- */
   .about{ background:#14171b; }
   .about-row{ margin-top:50px; display:flex; gap:40px; align-items:center; flex-wrap:wrap; justify-content:center; }
-  .about .avatar{ margin:0; width:280px; height:280px; border-color:rgba(123,168,106,.8); box-shadow:0 0 50px rgba(123,168,106,.35); }
+  .about-illustration{ width:min(460px,100%); border-radius:20px; overflow:hidden; border:1px solid rgba(123,168,106,.55); box-shadow:0 0 50px rgba(123,168,106,.25), 0 24px 60px rgba(0,0,0,.5); background:#fff; }
+  .about-illustration img{ width:100%; height:auto; display:block; }
   .about-text{ max-width:560px; }
   .about-text h3{ font-family:'Playfair Display',serif; font-size:30px; font-weight:500; }
   .about-text p{ color:var(--muted); font-size:14.5px; line-height:1.85; margin-top:12px; }
@@ -132,14 +140,56 @@
   .links a{ border:1px solid rgba(255,255,255,.25); border-radius:999px; padding:12px 24px; font-size:14px; font-weight:600; background:rgba(255,255,255,.06); }
   .links a.wa{ background:#1faa55; border-color:#1faa55; }
   footer{ padding:30px 20px; text-align:center; color:var(--muted); font-size:12.5px; background:#0d0f12; }
-  @media (max-width:1500px){ .stage{ transform:scale(.9); } .wall-scene{ height:380px; } }
-  @media (max-width:1250px){ .stage{ transform:scale(.76); } .wall-scene{ height:340px; } }
-  @media (max-width:1050px){ .stage{ transform:scale(.62); } .wall-scene{ height:300px; } }
-  @media (max-width:900px){ .side{ display:none; } .headline h1{ font-size:52px; } .scene{ transform:scale(.58); } h2.title{ font-size:34px; }
+  /* ---------- LIGHTBOX ---------- */
+  .poster{ cursor:pointer; transition:transform .25s ease, box-shadow .25s ease; }
+  .poster:hover{ transform:translateY(-4px); box-shadow:0 22px 48px rgba(0,0,0,.55); }
+  .cert{ cursor:pointer; transition:transform .25s ease, border-color .25s ease; }
+  .cert:hover{ transform:translateY(-3px); border-color:rgba(123,168,106,.65); }
+  .cert img{ display:block; width:100%; height:150px; object-fit:cover; object-position:top center; border-radius:6px; margin-bottom:12px; border:1px solid rgba(255,255,255,.08); background:#0d0f12; }
+  .lightbox{ position:fixed; inset:0; z-index:100; background:rgba(8,10,14,.92); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .3s ease; }
+  .lightbox.open{ opacity:1; pointer-events:auto; }
+  .lb-stage{ max-width:92vw; text-align:center; transform:scale(.94) translateY(10px); transition:transform .35s cubic-bezier(.2,.8,.25,1); }
+  .lightbox.open .lb-stage{ transform:scale(1) translateY(0); }
+  .lb-img{ max-width:92vw; max-height:80vh; object-fit:contain; border-radius:12px; box-shadow:0 30px 80px rgba(0,0,0,.7); display:none; margin:0 auto; }
+  .lb-img.show{ display:block; }
+  .lb-cert{ display:none; width:min(680px,92vw); margin:0 auto; background:linear-gradient(160deg,#22262f,#171a20); border:1px solid rgba(201,185,154,.55); outline:1px solid rgba(201,185,154,.3); outline-offset:-12px; border-radius:6px; padding:64px 40px 56px; box-shadow:0 30px 80px rgba(0,0,0,.7); }
+  .lb-cert.show{ display:block; }
+  .lb-cert-kicker{ font-size:12px; letter-spacing:4px; text-transform:uppercase; color:var(--beige); }
+  .lb-cert-name{ font-family:'Playfair Display',serif; font-weight:600; font-size:34px; line-height:1.25; margin-top:18px; color:#f2f4f8; }
+  .lb-cert-rule{ width:120px; height:1px; background:var(--beige); opacity:.6; margin:22px auto; }
+  .lb-cert-issuer{ font-size:17px; color:#c3cbda; }
+  .lb-cert-year{ font-size:14px; color:var(--muted); margin-top:6px; letter-spacing:2px; }
+  .lb-cert-holder{ margin-top:30px; font-family:'Playfair Display',serif; font-style:italic; font-size:20px; color:var(--green); }
+  .lb-cap{ margin-top:18px; }
+  .lb-cap h3{ font-family:'Playfair Display',serif; font-size:22px; font-weight:500; }
+  .lb-cap p{ color:var(--muted); font-size:13px; margin-top:5px; letter-spacing:1px; }
+  .lb-close{ position:fixed; top:18px; right:18px; width:48px; height:48px; border-radius:50%; border:1px solid rgba(255,255,255,.3); background:rgba(20,23,27,.7); color:#fff; font-size:26px; line-height:1; cursor:pointer; z-index:102; display:flex; align-items:center; justify-content:center; font-family:'Inter',sans-serif; }
+  .lb-close:hover{ background:var(--blue); }
+  .lb-arrow{ position:fixed; top:50%; transform:translateY(-50%); width:52px; height:52px; border-radius:50%; border:1px solid rgba(255,255,255,.3); background:rgba(20,23,27,.7); color:#fff; font-size:30px; line-height:1; cursor:pointer; z-index:102; display:flex; align-items:center; justify-content:center; font-family:'Inter',sans-serif; }
+  .lb-arrow:hover{ background:var(--blue); }
+  .lb-prev{ left:18px; } .lb-next{ right:18px; }
+  @media (max-width:640px){
+    .lb-arrow{ width:46px; height:46px; font-size:26px; top:auto; bottom:22px; transform:none; }
+    .lb-prev{ left:14px; } .lb-next{ right:14px; }
+    .lb-img{ max-height:72vh; }
+    .lb-cert{ padding:48px 26px 44px; }
+    .lb-cert-name{ font-size:26px; }
+  }
+  @media (max-width:1500px){ .stage{ transform:scale(.9); } .wall-scene{ height:460px; } }
+  @media (max-width:1250px){ .stage{ transform:scale(.76); } .wall-scene{ height:410px; } }
+  @media (max-width:1050px){ .stage{ transform:scale(.62); } .wall-scene{ height:360px; } }
+  @media (max-width:900px){ .side{ display:none; } .headline h1{ font-size:52px; } .scene{ --sceneScale:.58; } h2.title{ font-size:34px; }
     .stage{ transform:none; perspective:none; } .floor{ display:none; } .wall-scene{ height:auto; }
     .wall3d{ position:static; display:flex; flex-wrap:wrap; justify-content:center; gap:16px; animation:none; transform:none; }
-    .wcard{ position:static; margin:0; transform:none !important; } .gallery .avatar{ margin-top:36px; } }
-  @media (max-width:560px){ .scene{ transform:scale(.46); } .headline h1{ font-size:76px; } .headline p{ font-size:22px; } .nav{ padding:20px; } .scroll-hint{ left:50%; transform:translateX(-50%); bottom:82px; white-space:nowrap; } .pills{ left:16px; right:16px; justify-content:center; bottom:24px; } .pills a{ padding:7px 12px; font-size:11px; } }
+    .wcard{ position:static; margin:0; transform:none !important; } .guide{ margin-top:24px; width:120px; } }
+  @media (max-width:560px){ .scene{ --sceneScale:.46; } .headline h1{ font-size:76px; } .headline p{ font-size:22px; } .nav{ padding:20px; } .scroll-hint{ left:50%; transform:translateX(-50%); bottom:82px; white-space:nowrap; } .pills{ left:16px; right:16px; justify-content:center; bottom:24px; } .pills a{ padding:7px 12px; font-size:11px; } }
+  button.pill-white{ border:none; cursor:pointer; font-family:'Inter',sans-serif; }
+  .poster:focus-visible, .cert:focus-visible{ outline:2px solid var(--blue); outline-offset:3px; }
+  .cert .cert-ph{ height:150px; border-radius:6px; margin-bottom:12px; border:1px solid rgba(255,255,255,.08); background:linear-gradient(135deg,#1a3a2a,#0d2818); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:20px; color:#a7d7a0; text-align:center; padding:10px; }
+  @media (prefers-reduced-motion: reduce){
+    .ring, .wall3d, .guide{ animation:none !important; }
+    html{ scroll-behavior:auto; }
+  }
 </style>
 </head>
 <body>
@@ -148,11 +198,10 @@
 <section class="hero">
   <div class="nav">
     <div class="logo">Ayesha<b>.</b>Madni</div>
-    <div class="nav-right"><span class="pill-white">EN / اردو</span><a class="pill-blue" href="#contact">Hire Me</a></div>
+    <div class="nav-right"><button class="pill-white" id="langToggle" type="button" aria-pressed="false" title="Switch language / زبان بدلیں">EN / اردو</button><a class="pill-blue" href="#contact">Hire Me</a></div>
   </div>
   <div class="scene">
-    <div class="ring ring-a" id="ringA"></div>
-    <div class="ring ring-b" id="ringB"></div>
+    <div class="ring" id="ring"></div>
     <div class="headline">
       <h1>I'm Ayesha.<br><em>A web developer.</em></h1>
       <p>Programmer · AI Agent Specialist · Graphic Designer</p>
@@ -173,17 +222,17 @@
       <div class="floor"></div>
       <div class="wall-scene">
         <div class="wall3d">
-          <div class="wcard" style="transform:rotateY(-48deg) translateZ(900px)"><div class="grad" style="background:linear-gradient(135deg,#0c4a6e,#0284c7)">HealthTrack</div><div class="meta"><h3>HealthTrack</h3><p>Health tracking web app with a clean, modern dashboard</p><a href="https://healthtrack-rouge-nu.vercel.app" target="_blank">Visit live →</a></div></div>
-          <div class="wcard" style="transform:rotateY(-32deg) translateZ(900px)"><div class="grad" style="background:linear-gradient(135deg,#052e16,#16a34a)">MediGuide</div><div class="meta"><h3>MediGuide</h3><p>Symptom-based health guidance Android app — Gemini AI</p></div></div>
-          <div class="wcard" style="transform:rotateY(-16deg) translateZ(900px)"><img src="assets/proj-buildsync.png"><div class="meta"><h3>BuildSync AI</h3><p>AI construction management platform — Next.js + MongoDB + Gemini</p><a href="https://buildsync-ai.vercel.app" target="_blank">Visit live →</a></div></div>
-          <div class="wcard" style="transform:rotateY(0deg) translateZ(900px)"><img src="assets/proj-makaanly.png"><div class="meta"><h3>Makaanly</h3><p>Real estate marketplace with Android app — React + Node + MongoDB</p><a href="https://makaanly.vercel.app" target="_blank">Visit live →</a></div></div>
-          <div class="wcard" style="transform:rotateY(16deg) translateZ(900px)"><img src="assets/proj-moxi.png"><div class="meta"><h3>Moxi</h3><p>Clothing e-commerce store — Next.js + Turso database</p><a href="https://moxi-iota.vercel.app" target="_blank">Visit live →</a></div></div>
-          <div class="wcard" style="transform:rotateY(32deg) translateZ(900px)"><div class="grad" style="background:linear-gradient(135deg,#3b0764,#a21caf)">Nexora AI</div><div class="meta"><h3>Nexora AI</h3><p>AI tools platform for students &amp; freelancers — 6 AI tools</p><a href="https://nexora-ai-sigma-drab.vercel.app" target="_blank">Visit live →</a></div></div>
-          <div class="wcard" style="transform:rotateY(48deg) translateZ(900px)"><div class="grad" style="background:linear-gradient(135deg,#111827,#b45309)">Fyntrica</div><div class="meta"><h3>Fyntrica</h3><p>Perfume store with 16 fragrances — elegant shopping experience</p><a href="https://fyntrica.vercel.app" target="_blank">Visit live →</a></div></div>
+          <div class="wcard" style="transform:rotateY(-70deg) translateZ(700px)"><div class="grad" style="background:linear-gradient(135deg,#0c4a6e,#0284c7)">HealthTrack</div><div class="meta"><h3>HealthTrack</h3><p>Health tracking web app with a clean, modern dashboard</p><a href="https://healthtrack-rouge-nu.vercel.app" target="_blank" rel="noopener">Visit live →</a></div></div>
+          <div class="wcard" style="transform:rotateY(-47deg) translateZ(700px)"><div class="grad" style="background:linear-gradient(135deg,#052e16,#16a34a)">MediGuide</div><div class="meta"><h3>MediGuide</h3><p>Symptom-based health guidance Android app — Gemini AI</p></div></div>
+          <div class="wcard" style="transform:rotateY(-23deg) translateZ(700px)"><img src="assets/proj-buildsync.jpg" alt="BuildSync AI dashboard screenshot"><div class="meta"><h3>BuildSync AI</h3><p>AI construction management platform — Next.js + MongoDB + Gemini</p><a href="https://buildsync-ai.vercel.app" target="_blank" rel="noopener">Visit live →</a></div></div>
+          <div class="wcard" style="transform:rotateY(0deg) translateZ(700px)"><img src="assets/proj-makaanly.jpg" alt="Makaanly real estate marketplace screenshot"><div class="meta"><h3>Makaanly</h3><p>Real estate marketplace with Android app — React + Node + MongoDB</p><a href="https://makaanly.vercel.app" target="_blank" rel="noopener">Visit live →</a></div></div>
+          <div class="wcard" style="transform:rotateY(23deg) translateZ(700px)"><img src="assets/proj-moxi.jpg" alt="Moxi clothing store screenshot"><div class="meta"><h3>Moxi</h3><p>Clothing e-commerce store — Next.js + Turso database</p><a href="https://moxi-iota.vercel.app" target="_blank" rel="noopener">Visit live →</a></div></div>
+          <div class="wcard" style="transform:rotateY(47deg) translateZ(700px)"><div class="grad" style="background:linear-gradient(135deg,#3b0764,#a21caf)">Nexora AI</div><div class="meta"><h3>Nexora AI</h3><p>AI tools platform for students &amp; freelancers — 6 AI tools</p><a href="https://nexora-ai-sigma-drab.vercel.app" target="_blank" rel="noopener">Visit live →</a></div></div>
+          <div class="wcard" style="transform:rotateY(70deg) translateZ(700px)"><div class="grad" style="background:linear-gradient(135deg,#111827,#b45309)">Fyntrica</div><div class="meta"><h3>Fyntrica</h3><p>Perfume store with 16 fragrances — elegant shopping experience</p><a href="https://fyntrica.vercel.app" target="_blank" rel="noopener">Visit live →</a></div></div>
         </div>
       </div>
     </div>
-    <div class="avatar"><img src="assets/char-wave.png"></div>
+    <div class="guide"><img src="assets/char-fullbody-cut.png" alt="Ayesha Madni character standing in the gallery"><div class="guide-shadow"></div></div>
     <p class="avatar-cap">“Let me show you around.”</p>
   </div>
 </section>
@@ -194,12 +243,12 @@
     <h2 class="title">Web Projects</h2>
     <p class="sub">Built · Deployed · Live</p>
     <div class="grid">
-      <div class="pcard"><img src="assets/proj-buildsync.png"><div class="meta"><h3>BuildSync AI</h3><p>AI-powered construction project management — budgets, materials, workers, daily logs, AI reports &amp; risk alerts.</p><p class="stack">Next.js · TypeScript · MongoDB · Gemini</p><a href="https://buildsync-ai.vercel.app" target="_blank">Visit live →</a></div></div>
-      <div class="pcard"><img src="assets/proj-makaanly.png"><div class="meta"><h3>Makaanly</h3><p>Real estate marketplace for Pakpattan — houses, plots, shops &amp; offices, verified agents, photo listings, Android app.</p><p class="stack">React · Node · Express · MongoDB</p><a href="https://makaanly.vercel.app" target="_blank">Visit live →</a></div></div>
-      <div class="pcard"><img src="assets/proj-moxi.png"><div class="meta"><h3>Moxi</h3><p>Clothing e-commerce store with product catalog, cart and checkout.</p><p class="stack">Next.js · Turso</p><a href="https://moxi-iota.vercel.app" target="_blank">Visit live →</a></div></div>
-      <div class="pcard"><div class="grad" style="background:linear-gradient(135deg,#3b0764,#a21caf)">Nexora AI</div><div class="meta"><h3>Nexora AI</h3><p>AI platform for students &amp; freelancers — idea generator, content creator, code assistant, project planner &amp; more.</p><p class="stack">Next.js · Gemini AI</p><a href="https://nexora-ai-sigma-drab.vercel.app" target="_blank">Visit live →</a></div></div>
-      <div class="pcard"><div class="grad" style="background:linear-gradient(135deg,#111827,#b45309)">Fyntrica</div><div class="meta"><h3>Fyntrica</h3><p>Perfume store with 16 fragrances — elegant product showcase and shopping experience.</p><p class="stack">Web Store · UI Design</p><a href="https://fyntrica.vercel.app" target="_blank">Visit live →</a></div></div>
-      <div class="pcard"><div class="grad" style="background:linear-gradient(135deg,#0c4a6e,#0284c7)">HealthTrack</div><div class="meta"><h3>HealthTrack</h3><p>Health tracking web app with a clean, modern dashboard.</p><p class="stack">Web App · Dashboard UI</p><a href="https://healthtrack-rouge-nu.vercel.app" target="_blank">Visit live →</a></div></div>
+      <div class="pcard"><img src="assets/proj-buildsync.jpg" alt="BuildSync AI dashboard screenshot"><div class="meta"><h3>BuildSync AI</h3><p>AI-powered construction project management — budgets, materials, workers, daily logs, AI reports &amp; risk alerts.</p><p class="stack">Next.js · TypeScript · MongoDB · Gemini</p><a href="https://buildsync-ai.vercel.app" target="_blank" rel="noopener">Visit live →</a></div></div>
+      <div class="pcard"><img src="assets/proj-makaanly.jpg" alt="Makaanly real estate marketplace screenshot"><div class="meta"><h3>Makaanly</h3><p>Real estate marketplace for Pakpattan — houses, plots, shops &amp; offices, verified agents, photo listings, Android app.</p><p class="stack">React · Node · Express · MongoDB</p><a href="https://makaanly.vercel.app" target="_blank" rel="noopener">Visit live →</a></div></div>
+      <div class="pcard"><img src="assets/proj-moxi.jpg" alt="Moxi clothing store screenshot"><div class="meta"><h3>Moxi</h3><p>Clothing e-commerce store with product catalog, cart and checkout.</p><p class="stack">Next.js · Turso</p><a href="https://moxi-iota.vercel.app" target="_blank" rel="noopener">Visit live →</a></div></div>
+      <div class="pcard"><div class="grad" style="background:linear-gradient(135deg,#3b0764,#a21caf)">Nexora AI</div><div class="meta"><h3>Nexora AI</h3><p>AI platform for students &amp; freelancers — idea generator, content creator, code assistant, project planner &amp; more.</p><p class="stack">Next.js · Gemini AI</p><a href="https://nexora-ai-sigma-drab.vercel.app" target="_blank" rel="noopener">Visit live →</a></div></div>
+      <div class="pcard"><div class="grad" style="background:linear-gradient(135deg,#111827,#b45309)">Fyntrica</div><div class="meta"><h3>Fyntrica</h3><p>Perfume store with 16 fragrances — elegant product showcase and shopping experience.</p><p class="stack">Web Store · UI Design</p><a href="https://fyntrica.vercel.app" target="_blank" rel="noopener">Visit live →</a></div></div>
+      <div class="pcard"><div class="grad" style="background:linear-gradient(135deg,#0c4a6e,#0284c7)">HealthTrack</div><div class="meta"><h3>HealthTrack</h3><p>Health tracking web app with a clean, modern dashboard.</p><p class="stack">Web App · Dashboard UI</p><a href="https://healthtrack-rouge-nu.vercel.app" target="_blank" rel="noopener">Visit live →</a></div></div>
       <div class="pcard"><div class="grad" style="background:linear-gradient(135deg,#052e16,#16a34a)">MediGuide</div><div class="meta"><h3>MediGuide (Android)</h3><p>Symptom-based health guidance app — AI analysis, doctor finder, English/Urdu, voice input. BS IT final-year project.</p><p class="stack">Android · Firebase · Gemini AI</p></div></div>
     </div>
   </div>
@@ -218,11 +267,11 @@
     </div>
     <div class="posters" id="posters"></div>
     <div class="design-row">
-      <div class="avatar"><img src="assets/char-laptop.png"></div>
+      <div class="avatar"><img src="assets/char-laptop.png" alt="Ayesha Madni character with laptop" loading="lazy"></div>
       <div class="design-note">
         <h3>Designs that sell.</h3>
         <p>Alongside development, I design posters, social media posts, apparel graphics, brand identities and magazine layouts in Canva — the same work I deliver to clients on Fiverr.</p>
-        <a class="pill-blue" href="https://www.fiverr.com/ashu1239/design-professional-social-media-posts-and-canva-graphics-for-your-brand" target="_blank">Order on Fiverr</a>
+        <a class="pill-blue" href="https://www.fiverr.com/ashu1239/design-professional-social-media-posts-and-canva-graphics-for-your-brand" target="_blank" rel="noopener">Order on Fiverr</a>
       </div>
     </div>
   </div>
@@ -235,10 +284,10 @@
     <p class="sub">Fireworks Magic · Facebook</p>
     <p class="intro">I create AI-generated fireworks videos for my Facebook page Fireworks Magic — new videos every day.</p>
     <div class="videos">
-      <a class="vcard" href="https://www.facebook.com/reel/1439992984802648/" target="_blank" rel="noopener"><div class="thumb"><img src="assets/video-1.jpg"><span class="play"></span></div><div class="meta"><h3>Magical Firework Crown</h3><p>170K views</p></div></a>
-      <a class="vcard" href="https://www.facebook.com/reel/1730395672225905/" target="_blank" rel="noopener"><div class="thumb"><img src="assets/video-2.jpg"><span class="play"></span></div><div class="meta"><h3>Magical Firework Swan</h3><p>95K views</p></div></a>
-      <a class="vcard" href="https://www.facebook.com/reel/4544196092515026/" target="_blank" rel="noopener"><div class="thumb"><img src="assets/video-3.jpg"><span class="play"></span></div><div class="meta"><h3>Magical Firework Heart Lock and Key</h3><p>82K views</p></div></a>
-      <a class="vcard" href="https://www.facebook.com/reel/1153670183911554/" target="_blank" rel="noopener"><div class="thumb"><img src="assets/video-4.jpg"><span class="play"></span></div><div class="meta"><h3>Magical Firework Double Heart</h3><p>16K views</p></div></a>
+      <a class="vcard" href="https://www.facebook.com/reel/1439992984802648/" target="_blank" rel="noopener"><div class="thumb"><img src="assets/video-1.jpg" alt="AI fireworks video thumbnail" loading="lazy"><span class="play"></span></div><div class="meta"><h3>Magical Firework Crown</h3><p>170K views</p></div></a>
+      <a class="vcard" href="https://www.facebook.com/reel/1730395672225905/" target="_blank" rel="noopener"><div class="thumb"><img src="assets/video-2.jpg" alt="AI fireworks video thumbnail" loading="lazy"><span class="play"></span></div><div class="meta"><h3>Magical Firework Swan</h3><p>95K views</p></div></a>
+      <a class="vcard" href="https://www.facebook.com/reel/4544196092515026/" target="_blank" rel="noopener"><div class="thumb"><img src="assets/video-3.jpg" alt="AI fireworks video thumbnail" loading="lazy"><span class="play"></span></div><div class="meta"><h3>Magical Firework Heart Lock and Key</h3><p>82K views</p></div></a>
+      <a class="vcard" href="https://www.facebook.com/reel/1153670183911554/" target="_blank" rel="noopener"><div class="thumb"><img src="assets/video-4.jpg" alt="AI fireworks video thumbnail" loading="lazy"><span class="play"></span></div><div class="meta"><h3>Magical Firework Double Heart</h3><p>16K views</p></div></a>
     </div>
     <a class="pill-blue visit" href="https://www.facebook.com/people/Fireworks-Magic/61594969091105/" target="_blank" rel="noopener">Visit Fireworks Magic on Facebook</a>
   </div>
@@ -250,16 +299,16 @@
     <h2 class="title">About Me</h2>
     <p class="sub">Ayesha Madni · Pakpattan, Pakistan</p>
     <div class="about-row">
-      <div class="avatar"><img src="assets/char-front.png"></div>
+      <div class="about-illustration"><img src="assets/char-laptop-chair.png" alt="Ayesha Madni character illustration — coding in a rattan chair with laptop, books and coffee" loading="lazy"></div>
       <div class="about-text">
         <h3>Programmer, designer &amp; AI specialist.</h3>
         <p>I'm Ayesha Madni, a BS IT student and freelance developer from Pakpattan, Pakistan. I build complete web applications — from UI design to database to deployment — and set up AI agents and automations for businesses.</p>
         <p>I'm also a graphic designer: posters, social media designs, apparel graphics and brand identities. And I create AI videos for social media. One person, complete digital package.</p>
         <div class="stats">
-          <div class="stat"><b>7+</b><span>Live Projects</span></div>
-          <div class="stat"><b>20+</b><span>Designs</span></div>
+          <div class="stat"><b>7</b><span>Projects Built</span></div>
+          <div class="stat"><b>26</b><span>Designs</span></div>
           <div class="stat"><b>4</b><span>Fiverr Gigs</span></div>
-          <div class="stat"><b>7</b><span>Certificates</span></div>
+          <div class="stat"><b>8</b><span>Certificates</span></div>
         </div>
       </div>
     </div>
@@ -272,10 +321,10 @@
     <h2 class="title">Services</h2>
     <p class="sub">Order on Fiverr · Upwork · Guru</p>
     <div class="grid">
-      <div class="scard"><h3>Claude Code &amp; AI Agents</h3><p>AI agent setup, MCP servers and workflow automations for your business.</p><p class="price">from $90</p><a href="https://www.fiverr.com/ashu1239/be-your-claude-code-expert-and-set-up-ai-agents-mcp-servers-and-automations" target="_blank">Order on Fiverr →</a></div>
-      <div class="scard"><h3>Graphic Design</h3><p>Social media posts, posters and Canva graphics for your brand.</p><p class="price">from $5</p><a href="https://www.fiverr.com/ashu1239/design-professional-social-media-posts-and-canva-graphics-for-your-brand" target="_blank">Order on Fiverr →</a></div>
-      <div class="scard"><h3>AI Prompts</h3><p>Custom ChatGPT &amp; AI prompts written for your business goals.</p><p class="price">from $5</p><a href="https://www.fiverr.com/ashu1239/write-custom-chatgpt-prompts-and-ai-prompts-for-your-business" target="_blank">Order on Fiverr →</a></div>
-      <div class="scard"><h3>Excel Data Cleaning</h3><p>Clean, organize and format your spreadsheets professionally.</p><p class="price">from $15</p><a href="https://www.fiverr.com/ashu1239/clean-excel-data-and-organize-your-spreadsheets-professionally" target="_blank">Order on Fiverr →</a></div>
+      <div class="scard"><h3>Claude Code &amp; AI Agents</h3><p>AI agent setup, MCP servers and workflow automations for your business.</p><p class="price">from $90</p><a href="https://www.fiverr.com/ashu1239/be-your-claude-code-expert-and-set-up-ai-agents-mcp-servers-and-automations" target="_blank" rel="noopener">Order on Fiverr →</a></div>
+      <div class="scard"><h3>Graphic Design</h3><p>Social media posts, posters and Canva graphics for your brand.</p><p class="price">from $5</p><a href="https://www.fiverr.com/ashu1239/design-professional-social-media-posts-and-canva-graphics-for-your-brand" target="_blank" rel="noopener">Order on Fiverr →</a></div>
+      <div class="scard"><h3>AI Prompts</h3><p>Custom ChatGPT &amp; AI prompts written for your business goals.</p><p class="price">from $5</p><a href="https://www.fiverr.com/ashu1239/write-custom-chatgpt-prompts-and-ai-prompts-for-your-business" target="_blank" rel="noopener">Order on Fiverr →</a></div>
+      <div class="scard"><h3>Excel Data Cleaning</h3><p>Clean, organize and format your spreadsheets professionally.</p><p class="price">from $15</p><a href="https://www.fiverr.com/ashu1239/clean-excel-data-and-organize-your-spreadsheets-professionally" target="_blank" rel="noopener">Order on Fiverr →</a></div>
     </div>
   </div>
 </section>
@@ -286,13 +335,15 @@
     <h2 class="title">Certificates</h2>
     <p class="sub">Verified Learning</p>
     <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr));">
-      <div class="cert"><h3>Data Analytics Internship</h3><p>KPMG / Fluxxion · 2026</p></div>
-      <div class="cert"><h3>Introduction to Generative AI</h3><p>Simplilearn · 2026</p></div>
-      <div class="cert"><h3>Technology Job Simulation</h3><p>Deloitte via Forage · 2026</p></div>
-      <div class="cert"><h3>Career Counseling &amp; AI Engineer Roadmap</h3><p>AIXORA Academy · 2026</p></div>
-      <div class="cert"><h3>One Million Prompters</h3><p>Dubai Future Foundation · 2026</p></div>
-      <div class="cert"><h3>AI Essentials</h3><p>Free Academy · 2026</p></div>
-      <div class="cert"><h3>AI-Powered Performance Ads</h3><p>Google Skillshop · 2026</p></div>
+      <!-- Click a certificate to view it. Cards with data-img show the real certificate image in the lightbox. -->
+      <div class="cert" data-img="assets/cert-1.jpg"><img src="assets/cert-1.jpg" loading="lazy" alt="Data Analytics Internship certificate"><h3>Data Analytics Internship</h3><p>KPMG / Fluxxion · 2026</p></div>
+      <div class="cert" data-img="assets/cert-2.jpg"><img src="assets/cert-2.jpg" loading="lazy" alt="Introduction to Generative AI certificate"><h3>Introduction to Generative AI</h3><p>Simplilearn · 2026</p></div>
+      <div class="cert" data-img="assets/cert-3.jpg"><img src="assets/cert-3.jpg" loading="lazy" alt="Technology Job Simulation certificate"><h3>Technology Job Simulation</h3><p>Deloitte via Forage · 2026</p></div>
+      <div class="cert" data-img="assets/cert-4.jpg"><img src="assets/cert-4.jpg" loading="lazy" alt="Career Counseling and AI Engineer Roadmap certificate"><h3>Career Counseling &amp; AI Engineer Roadmap</h3><p>AIXORA Academy · 2026</p></div>
+      <div class="cert" data-img="assets/cert-5.jpg"><img src="assets/cert-5.jpg" loading="lazy" alt="One Million Prompters certificate"><h3>One Million Prompters</h3><p>Dubai Future Foundation · 2026</p></div>
+      <div class="cert" data-img="assets/cert-6.jpg"><img src="assets/cert-6.jpg" loading="lazy" alt="AI Essentials certificate"><h3>AI Essentials</h3><p>Free Academy · 2026</p></div>
+      <div class="cert"><div class="cert-ph">Google Skillshop</div><h3>AI-Powered Performance Ads</h3><p>Google Skillshop · 2026</p></div>
+      <div class="cert" data-img="assets/cert-7.jpg"><img src="assets/cert-7.jpg" loading="lazy" alt="Canva Weekend Program certificate"><h3>Canva Weekend Program</h3><p>CanvaFluxx / Fluxxion · 2026</p></div>
     </div>
   </div>
 </section>
@@ -302,47 +353,67 @@
   <div class="wrap">
     <h2 class="title">Let's Work Together</h2>
     <p class="sub">Available for freelance projects</p>
-    <div class="avatar"><img src="assets/char-wave.png"></div>
+    <div class="avatar"><img src="assets/char-wave.png" alt="Ayesha Madni character waving hello" loading="lazy"></div>
     <div class="links">
-      <a class="wa" href="https://wa.me/923348470113" target="_blank">WhatsApp</a>
-      <a href="mailto:hashmihouse70@gmail.com">Email</a>
-      <a href="https://www.fiverr.com/ashu1239" target="_blank">Fiverr</a>
-      <a href="https://github.com/Ayesh-24" target="_blank">GitHub</a>
-      <a href="https://www.guru.com/freelancers/ayesha-madni-1" target="_blank">Guru</a>
-      <a href="https://www.peopleperhour.com/freelancer/ayesha-madni-claude-code-expert-and-ai-agent-zvazxmwn" target="_blank">PeoplePerHour</a>
-      <a href="https://www.upwork.com/freelancers/~01194235f6dfffc5d9" target="_blank">Upwork</a>
-      <a href="https://www.facebook.com/share/1CkV6ogdxC/" target="_blank">Facebook</a>
+      <a class="wa" href="https://wa.me/923348470113" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:hashmimadni0@gmail.com">Email</a>
+      <a href="https://www.fiverr.com/ashu1239" target="_blank" rel="noopener">Fiverr</a>
+      <a href="https://github.com/Ayesh-24" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.guru.com/freelancers/ayesha-madni-1" target="_blank" rel="noopener">Guru</a>
+      <a href="https://www.peopleperhour.com/freelancer/ayesha-madni-claude-code-expert-and-ai-agent-zvazxmwn" target="_blank" rel="noopener">PeoplePerHour</a>
+      <a href="https://www.upwork.com/freelancers/~01194235f6dfffc5d9" target="_blank" rel="noopener">Upwork</a>
+      <a href="https://www.facebook.com/share/1CkV6ogdxC/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.linkedin.com/in/ayesha-madni-5953a8302" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
 </section>
 
 <footer>© 2026 Ayesha Madni · Pakpattan, Pakistan · Built with passion</footer>
 
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+  <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="lb-arrow lb-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+  <button class="lb-arrow lb-next" id="lbNext" aria-label="Next">&#8250;</button>
+  <figure class="lb-stage">
+    <img class="lb-img" id="lbImg" alt="">
+    <div class="lb-cert" id="lbCert">
+      <p class="lb-cert-kicker">Certificate</p>
+      <h3 class="lb-cert-name" id="lbCertName"></h3>
+      <div class="lb-cert-rule"></div>
+      <p class="lb-cert-issuer" id="lbCertIssuer"></p>
+      <p class="lb-cert-year" id="lbCertYear"></p>
+      <p class="lb-cert-holder">Ayesha Madni</p>
+    </div>
+    <figcaption class="lb-cap" id="lbCap"><h3 id="lbTitle"></h3><p id="lbSub"></p></figcaption>
+  </figure>
+</div>
+
 <script>
   // Hero ring
   const items = [
-    { img:'assets/proj-buildsync.png', tag:'BuildSync AI' },
+    { img:'assets/proj-buildsync.jpg', tag:'BuildSync AI' },
     { grad:'linear-gradient(135deg,#3b0764,#a21caf)', name:'Nexora AI' },
-    { img:'assets/proj-makaanly.png', tag:'Makaanly' },
+    { img:'assets/proj-makaanly.jpg', tag:'Makaanly' },
     { grad:'linear-gradient(135deg,#111827,#b45309)', name:'Fyntrica' },
-    { img:'assets/proj-moxi.png', tag:'Moxi' },
+    { img:'assets/proj-moxi.jpg', tag:'Moxi' },
     { grad:'linear-gradient(135deg,#052e16,#16a34a)', name:'MediGuide' },
     { grad:'linear-gradient(135deg,#0c4a6e,#0284c7)', name:'HealthTrack' },
     { grad:'linear-gradient(135deg,#3A4F5C,#7BA86A)', name:'AI Agents' },
   ];
-  function fillRing(el, list, R){
+  function fillDonut(el, list, R){
     const step = 360 / list.length;
     list.forEach((it,i)=>{
       const d = document.createElement('div');
       d.className = 'panel';
-      d.style.transform = `rotateY(${i*step}deg) translateZ(${R}px)`;
-      d.innerHTML = it.img ? `<img src="${it.img}"><span class="tag">${it.tag}</span>`
+      d.style.transform = `rotate(${i*step}deg) translateY(${-R}px)`;
+      d.innerHTML = it.img ? `<img src="${it.img}" alt="${it.tag} screenshot"><span class="tag">${it.tag}</span>`
                            : `<div class="card-grad" style="background:${it.grad}">${it.name}</div>`;
       el.appendChild(d);
     });
   }
-  fillRing(document.getElementById('ringA'), [...items, ...items], 580);
-  fillRing(document.getElementById('ringB'), [...items.slice(3), ...items.slice(0,3), ...items.slice(0,4)], 420);
+  fillDonut(document.getElementById('ring'),
+    [...items, { img:'assets/poster-1.jpg', tag:'Poster Design' }, ...items, { img:'assets/gen-1.jpg', tag:'AI Poster' }], 320);
 
   // Graphic designs
   const designs = [
@@ -379,18 +450,248 @@
     designs.filter(x => f==='all' || x.c===f).forEach(x=>{
       const d = document.createElement('div');
       d.className = 'poster';
-      d.innerHTML = `<img src="${x.img}" loading="lazy"><div class="meta"><h3>${x.t}</h3><p>${x.d}</p></div>`;
+      d.dataset.idx = designs.indexOf(x);
+      d.setAttribute('tabindex','0'); d.setAttribute('role','button'); d.setAttribute('aria-label', x.t + ' — view design');
+      d.innerHTML = `<img src="${x.img}" alt="${x.t}" loading="lazy"><div class="meta"><h3>${x.t}</h3><p>${x.d}</p></div>`;
       box.appendChild(d);
     });
   }
+  let curFilter = 'all';
   render('all');
   document.querySelectorAll('.filters button').forEach(b=>{
     b.addEventListener('click', ()=>{
       document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));
       b.classList.add('active');
-      render(b.dataset.f);
+      curFilter = b.dataset.f;
+      render(curFilter);
     });
   });
+
+  // Lightbox (designs + certificates)
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCert = document.getElementById('lbCert');
+  const lbCap = document.getElementById('lbCap');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbSub = document.getElementById('lbSub');
+  const certCards = [...document.querySelectorAll('.cert')];
+  let lbMode = 'design', lbIdx = 0;
+
+  function certData(el){
+    const name = el.querySelector('h3').textContent.trim();
+    const parts = el.querySelector('p').textContent.split('·').map(s => s.trim());
+    return { name, issuer: parts[0] || '', year: parts[1] || '', img: el.dataset.img || '' };
+  }
+  function showDesign(i){
+    lbMode = 'design';
+    lbIdx = (i + designs.length) % designs.length;
+    const x = designs[lbIdx];
+    lbCert.classList.remove('show');
+    lbImg.src = x.img; lbImg.alt = x.t; lbImg.classList.add('show');
+    lbCap.style.display = '';
+    lbTitle.textContent = x.t; lbSub.textContent = (lang === 'ur' && UR[x.d]) ? UR[x.d] : x.d;
+  }
+  function showCert(i){
+    lbMode = 'cert';
+    lbIdx = (i + certCards.length) % certCards.length;
+    const c = certData(certCards[lbIdx]);
+    if(c.img){
+      // Real certificate image (added via data-img on the card)
+      lbCert.classList.remove('show');
+      lbImg.src = c.img; lbImg.alt = c.name; lbImg.classList.add('show');
+      lbCap.style.display = '';
+      lbTitle.textContent = c.name;
+      lbSub.textContent = [c.issuer, c.year].filter(Boolean).join(' · ');
+    } else {
+      // Elegant info card until a certificate image is provided
+      lbImg.classList.remove('show');
+      document.getElementById('lbCertName').textContent = c.name;
+      document.getElementById('lbCertIssuer').textContent = c.issuer;
+      document.getElementById('lbCertYear').textContent = c.year;
+      lbCert.classList.add('show');
+      lbCap.style.display = 'none';
+    }
+  }
+  function openLb(){ lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden'; }
+  function closeLb(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
+  function step(d){ lbMode === 'design' ? showDesign(lbIdx + d) : showCert(lbIdx + d); }
+
+  box.addEventListener('click', e => {
+    const card = e.target.closest('.poster');
+    if(card){ showDesign(+card.dataset.idx); openLb(); }
+  });
+  certCards.forEach((el, i) => {
+    el.setAttribute('tabindex','0'); el.setAttribute('role','button');
+    el.setAttribute('aria-label', el.querySelector('h3').textContent.trim() + ' — view certificate');
+    el.addEventListener('click', () => { showCert(i); openLb(); });
+    el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); showCert(i); openLb(); } });
+  });
+  box.addEventListener('keydown', e => {
+    const card = e.target.closest('.poster');
+    if(card && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); showDesign(+card.dataset.idx); openLb(); }
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', () => step(-1));
+  document.getElementById('lbNext').addEventListener('click', () => step(1));
+  lb.addEventListener('click', e => { if(e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => {
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLb();
+    if(e.key === 'ArrowLeft') step(-1);
+    if(e.key === 'ArrowRight') step(1);
+  });
+
+  // Scroll-linked zoom (reel-style): hero scales/fades out, gallery scales in
+  (function(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const scene = document.querySelector('.scene');
+    const hero = document.querySelector('.hero');
+    const stage = document.querySelector('.stage');
+    const wall = document.querySelector('.wall-scene');
+    const gallery = document.getElementById('work');
+    let ticking = false;
+    const clamp = v => Math.min(1, Math.max(0, v));
+    function update(){
+      ticking = false;
+      const vh = window.innerHeight;
+      const hp = clamp(window.scrollY / Math.max(1, hero.offsetHeight));
+      scene.style.setProperty('--zoom', (1 + hp * 0.18).toFixed(3));
+      scene.style.opacity = (1 - hp * 0.8).toFixed(3);
+      const r = gallery.getBoundingClientRect();
+      const gp = clamp((vh - r.top) / (vh * 0.85));
+      wall.style.transform = 'scale(' + (0.9 + gp * 0.1).toFixed(3) + ')';
+      stage.style.opacity = (0.35 + gp * 0.65).toFixed(3);
+    }
+    function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', onScroll, { passive:true });
+    window.addEventListener('resize', onScroll);
+    update();
+  })();
+
+  // EN / Urdu language toggle
+  const UR = {
+    "Hire Me": "مجھے ہائر کریں",
+    "I'm Ayesha.": "میں عائشہ ہوں۔",
+    "A web developer.": "ایک ویب ڈویلپر۔",
+    "Programmer · AI Agent Specialist · Graphic Designer": "پروگرامر · اے آئی ایجنٹ اسپیشلسٹ · گرافک ڈیزائنر",
+    "I build modern websites, AI tools and complete web apps — from design to deployment.": "میں جدید ویب سائٹس، اے آئی ٹولز اور مکمل ویب ایپس بناتی ہوں — ڈیزائن سے ڈپلائمنٹ تک۔",
+    "Based in Pakistan. Working with clients worldwide on Fiverr, Upwork & Guru.": "پاکستان سے تعلق ہے۔ Fiverr، Upwork اور Guru پر دنیا بھر کے کلائنٹس کے ساتھ کام کرتی ہوں۔",
+    "Scroll to step into my work": "میرا کام دیکھنے کے لیے اسکرول کریں",
+    "Work": "کام",
+    "Design": "ڈیزائن",
+    "AI Video": "اے آئی ویڈیو",
+    "About": "میرے بارے میں",
+    "Contact": "رابطہ",
+    "Step into my work": "میرے کام میں قدم رکھیں",
+    "Selected projects": "منتخب پروجیکٹس",
+    "Health tracking web app with a clean, modern dashboard": "صاف اور جدید ڈیش بورڈ کے ساتھ ہیلتھ ٹریکنگ ویب ایپ",
+    "Symptom-based health guidance Android app — Gemini AI": "علامات پر مبنی صحت کی رہنمائی والی اینڈرائیڈ ایپ — Gemini AI",
+    "AI construction management platform — Next.js + MongoDB + Gemini": "اے آئی تعمیراتی مینجمنٹ پلیٹ فارم — Next.js + MongoDB + Gemini",
+    "Real estate marketplace with Android app — React + Node + MongoDB": "اینڈرائیڈ ایپ کے ساتھ رئیل اسٹیٹ مارکیٹ پلیس — React + Node + MongoDB",
+    "Clothing e-commerce store — Next.js + Turso database": "کپڑوں کی ای کامرس اسٹور — Next.js + Turso ڈیٹا بیس",
+    "AI tools platform for students & freelancers — 6 AI tools": "طلبہ اور فری لانسرز کے لیے اے آئی ٹولز پلیٹ فارم — 6 اے آئی ٹولز",
+    "Perfume store with 16 fragrances — elegant shopping experience": "16 خوشبوؤں کے ساتھ پرفیوم اسٹور — شاندار شاپنگ تجربہ",
+    "Visit live →": "لائیو دیکھیں",
+    "“Let me show you around.”": "”آئیے، میں آپ کو دکھاتی ہوں۔“",
+    "Web Projects": "ویب پروجیکٹس",
+    "Built · Deployed · Live": "بنایا · ڈپلائے کیا · لائیو",
+    "AI-powered construction project management — budgets, materials, workers, daily logs, AI reports & risk alerts.": "اے آئی سے چلنے والا تعمیراتی پروجیکٹ مینجمنٹ — بجٹ، میٹریل، ورکرز، روزانہ لاگز، اے آئی رپورٹس اور رسک الرٹس۔",
+    "Real estate marketplace for Pakpattan — houses, plots, shops & offices, verified agents, photo listings, Android app.": "پاکپتن کے لیے رئیل اسٹیٹ مارکیٹ پلیس — گھر، پلاٹ، دکانیں اور دفاتر، تصدیق شدہ ایجنٹس، تصاویر کے ساتھ لسٹنگز، اینڈرائیڈ ایپ۔",
+    "Clothing e-commerce store with product catalog, cart and checkout.": "پروڈکٹ کیٹلاگ، کارٹ اور چیک آؤٹ کے ساتھ کپڑوں کی ای کامرس اسٹور۔",
+    "AI platform for students & freelancers — idea generator, content creator, code assistant, project planner & more.": "طلبہ اور فری لانسرز کے لیے اے آئی پلیٹ فارم — آئیڈیا جنریٹر، کانٹینٹ کریئیٹر، کوڈ اسسٹنٹ، پروجیکٹ پلانر اور بہت کچھ۔",
+    "Perfume store with 16 fragrances — elegant product showcase and shopping experience.": "16 خوشبوؤں کے ساتھ پرفیوم اسٹور — شاندار پروڈکٹ شوکیس اور شاپنگ تجربہ۔",
+    "Health tracking web app with a clean, modern dashboard.": "صاف اور جدید ڈیش بورڈ کے ساتھ ہیلتھ ٹریکنگ ویب ایپ۔",
+    "Symptom-based health guidance app — AI analysis, doctor finder, English/Urdu, voice input. BS IT final-year project.": "علامات پر مبنی صحت کی رہنمائی والی ایپ — اے آئی تجزیہ، ڈاکٹر فائنڈر، انگریزی/اردو، وائس ان پٹ۔ BS IT فائنل ایئر پروجیکٹ۔",
+    "Graphic Design": "گرافک ڈیزائن",
+    "Posters · Apparel · Branding · Magazine · Canva": "پوسٹرز · ملبوسات · برانڈنگ · میگزین · Canva",
+    "All Designs": "تمام ڈیزائنز",
+    "Posters & Social": "پوسٹرز اور سوشل",
+    "Apparel": "ملبوسات",
+    "Branding & Magazine": "برانڈنگ اور میگزین",
+    "Designs that sell.": "ڈیزائنز جو بکتے ہیں۔",
+    "Alongside development, I design posters, social media posts, apparel graphics, brand identities and magazine layouts in Canva — the same work I deliver to clients on Fiverr.": "ڈیویلپمنٹ کے ساتھ ساتھ میں Canva میں پوسٹرز، سوشل میڈیا پوسٹس، ملبوسات کے گرافکس، برانڈ آئیڈینٹٹیز اور میگزین لے آؤٹس ڈیزائن کرتی ہوں — یہی کام میں Fiverr پر کلائنٹس کو دیتی ہوں۔",
+    "Order on Fiverr": "Fiverr پر آرڈر کریں",
+    "Social media design — Canva": "سوشل میڈیا ڈیزائن — Canva",
+    "Product cover design": "پروڈکٹ کور ڈیزائن",
+    "Service showcase graphic": "سروس شوکیس گرافک",
+    "AI marketing poster": "اے آئی مارکیٹنگ پوسٹر",
+    "Social media design": "سوشل میڈیا ڈیزائن",
+    "Apparel / t-shirt design": "ملبوسات / ٹی شرٹ ڈیزائن",
+    "Apparel design": "ملبوسات کا ڈیزائن",
+    "Sweatshirt design": "سویٹ شرٹ ڈیزائن",
+    "Fashion branding": "فیشن برانڈنگ",
+    "Logo design": "لوگو ڈیزائن",
+    "Fashion poster": "فیشن پوسٹر",
+    "Magazine contents page": "میگزین کا فہرست صفحہ",
+    "Magazine page design": "میگزین صفحہ ڈیزائن",
+    "AI Video Maker": "اے آئی ویڈیو میکر",
+    "I create AI-generated fireworks videos for my Facebook page Fireworks Magic — new videos every day.": "میں اپنے Facebook پیج Fireworks Magic کے لیے اے آئی سے بنی آتش بازی کی ویڈیوز بناتی ہوں — ہر روز نئی ویڈیوز۔",
+    "170K views": "170K ویوز",
+    "95K views": "95K ویوز",
+    "82K views": "82K ویوز",
+    "16K views": "16K ویوز",
+    "Visit Fireworks Magic on Facebook": "Facebook پر Fireworks Magic دیکھیں",
+    "About Me": "میرے بارے میں",
+    "Ayesha Madni · Pakpattan, Pakistan": "عائشہ مدنی · پاکپتن، پاکستان",
+    "Programmer, designer & AI specialist.": "پروگرامر، ڈیزائنر اور اے آئی اسپیشلسٹ۔",
+    "I'm Ayesha Madni, a BS IT student and freelance developer from Pakpattan, Pakistan. I build complete web applications — from UI design to database to deployment — and set up AI agents and automations for businesses.": "میں عائشہ مدنی ہوں، پاکپتن، پاکستان سے BS IT کی طالبہ اور فری لانس ڈیویلپر۔ میں مکمل ویب ایپلیکیشنز بناتی ہوں — UI ڈیزائن سے ڈیٹا بیس اور ڈپلائمنٹ تک — اور کاروباروں کے لیے اے آئی ایجنٹس اور آٹومیشنز سیٹ اپ کرتی ہوں۔",
+    "I'm also a graphic designer: posters, social media designs, apparel graphics and brand identities. And I create AI videos for social media. One person, complete digital package.": "میں گرافک ڈیزائنر بھی ہوں: پوسٹرز، سوشل میڈیا ڈیزائنز، ملبوسات کے گرافکس اور برانڈ آئیڈینٹٹیز۔ اور میں سوشل میڈیا کے لیے اے آئی ویڈیوز بھی بناتی ہوں۔ ایک شخص، مکمل ڈیجیٹل پیکج۔",
+    "Projects Built": "بنائے گئے پروجیکٹس",
+    "Designs": "ڈیزائنز",
+    "Fiverr Gigs": "Fiverr گگز",
+    "Certificates": "سرٹیفکیٹس",
+    "Services": "سروسز",
+    "Order on Fiverr · Upwork · Guru": "Fiverr · Upwork · Guru پر آرڈر کریں",
+    "Claude Code & AI Agents": "Claude Code اور اے آئی ایجنٹس",
+    "AI agent setup, MCP servers and workflow automations for your business.": "آپ کے کاروبار کے لیے اے آئی ایجنٹ سیٹ اپ، MCP سرورز اور ورک فلو آٹومیشنز۔",
+    "from $90": "$90 سے شروع",
+    "from $5": "$5 سے شروع",
+    "from $15": "$15 سے شروع",
+    "Order on Fiverr →": "Fiverr پر آرڈر کریں",
+    "Social media posts, posters and Canva graphics for your brand.": "آپ کے برانڈ کے لیے سوشل میڈیا پوسٹس، پوسٹرز اور Canva گرافکس۔",
+    "AI Prompts": "اے آئی پرامپٹس",
+    "Custom ChatGPT & AI prompts written for your business goals.": "آپ کے کاروباری اہداف کے لیے لکھے گئے کسٹم ChatGPT اور اے آئی پرامپٹس۔",
+    "Excel Data Cleaning": "Excel ڈیٹا کلیننگ",
+    "Clean, organize and format your spreadsheets professionally.": "اپنی اسپریڈشیٹس کو پیشہ ورانہ انداز میں صاف، منظم اور فارمیٹ کریں۔",
+    "Verified Learning": "تصدیق شدہ تعلیم",
+    "Certificate": "سرٹیفکیٹ",
+    "Let's Work Together": "آئیے مل کر کام کریں",
+    "Available for freelance projects": "فری لانس پروجیکٹس کے لیے دستیاب",
+    "Email": "ای میل",
+    "© 2026 Ayesha Madni · Pakpattan, Pakistan · Built with passion": "© 2026 عائشہ مدنی · پاکپتن، پاکستان · محبت سے بنایا گیا"
+  };
+  let lang = 'en';
+  try { lang = localStorage.getItem('portfolioLang') || 'en'; } catch(e) {}
+  const origText = new WeakMap();
+  function walkText(toUrdu){
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(n){
+        const p = n.parentElement;
+        if(!p || p.tagName === 'SCRIPT' || p.tagName === 'STYLE') return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    let n;
+    while(n = walker.nextNode()){
+      if(toUrdu){
+        if(!origText.has(n)) origText.set(n, n.nodeValue);
+        const t = n.nodeValue.trim();
+        if(UR[t]) n.nodeValue = n.nodeValue.replace(t, UR[t]);
+      } else if(origText.has(n)){
+        n.nodeValue = origText.get(n);
+      }
+    }
+  }
+  function setLang(l){
+    lang = l;
+    try { localStorage.setItem('portfolioLang', l); } catch(e) {}
+    document.documentElement.lang = l;
+    document.getElementById('langToggle').setAttribute('aria-pressed', l === 'ur' ? 'true' : 'false');
+    render(curFilter);
+    walkText(l === 'ur');
+  }
+  document.getElementById('langToggle').addEventListener('click', () => setLang(lang === 'ur' ? 'en' : 'ur'));
+  if(lang === 'ur') setLang('ur');
 </script>
 </body>
 </html>
