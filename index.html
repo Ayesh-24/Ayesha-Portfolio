@@ -54,23 +54,31 @@
   h2.title{ font-family:'Playfair Display',serif; font-weight:500; font-size:44px; text-align:center; }
   .sub{ color:var(--muted); margin-top:10px; font-size:14px; letter-spacing:2px; text-transform:uppercase; text-align:center; }
   /* ---------- WORK GALLERY ---------- */
-  .gallery{ position:relative; background:radial-gradient(1000px 600px at 50% 30%, #1d4ed8 0%, #0b2a6b 45%, #06163d 100%); overflow:hidden; padding-bottom:70px; }
+  .gallery{ position:relative; background:radial-gradient(1200px 760px at 50% 32%, #1d4ed8 0%, #0b2a6b 48%, #050f33 100%); overflow:hidden; padding-top:56px; padding-bottom:60px; }
+  .gallery h2.title{ font-size:36px; }
   .gallery .sub{ color:#bcd2ff; }
-  .stage{ position:relative; margin-top:56px; perspective:1400px; perspective-origin:50% 40%; transform-origin:top center; }
-  .floor{ position:absolute; left:50%; bottom:-210px; width:2400px; height:700px; margin-left:-1200px; background:radial-gradient(ellipse 55% 85% at 50% 0%, rgba(150,205,255,.55) 0%, rgba(70,140,255,.24) 42%, rgba(30,80,220,0) 68%), linear-gradient(to top, rgba(85,155,255,.5) 0%, rgba(50,110,240,.18) 45%, rgba(30,70,200,0) 72%); transform:rotateX(64deg); transform-origin:bottom center; pointer-events:none; }
-  .wall-scene{ position:relative; height:500px; transform-style:preserve-3d; will-change:transform; }
-  .wall3d{ position:absolute; inset:0; transform-style:preserve-3d; animation:sway 16s ease-in-out infinite alternate; }
-  @keyframes sway{ from{ transform:translateZ(-700px) rotateY(-4deg);} to{ transform:translateZ(-700px) rotateY(4deg);} }
-  .wcard{ position:absolute; left:50%; top:30px; width:270px; margin-left:-135px; border-radius:16px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.5); border:1px solid rgba(255,255,255,.2); background:#0e1e46; backface-visibility:hidden; }
-  .wcard img{ width:100%; height:165px; object-fit:cover; display:block; }
-  .wcard .grad{ height:165px; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:28px; }
-  .wcard .meta{ padding:14px; }
-  .wcard .meta h3{ font-size:16px; } .wcard .meta p{ font-size:12px; color:#a9c0f5; margin-top:5px; line-height:1.5; }
-  .wcard .meta a{ display:inline-block; margin-top:8px; color:#7db4ff; font-size:12px; font-weight:700; }
-  .guide{ position:relative; z-index:4; width:150px; margin:-310px auto 0; animation:floaty 5s ease-in-out infinite alternate; pointer-events:none; }
-  @keyframes floaty{ from{ transform:translateY(0);} to{ transform:translateY(-8px);} }
-  .guide img{ width:100%; display:block; filter:drop-shadow(0 16px 28px rgba(0,20,80,.45)); }
-  .guide-shadow{ position:absolute; left:50%; bottom:2px; width:170px; height:30px; transform:translateX(-50%); background:radial-gradient(ellipse at center, rgba(2,16,70,.6) 0%, rgba(2,16,70,0) 70%); border-radius:50%; }
+  .stage{ position:relative; margin-top:30px; perspective:1400px; perspective-origin:50% 42%; transform-origin:top center; }
+  .floor{ position:absolute; left:50%; bottom:-240px; width:2600px; height:1050px; margin-left:-1300px; background:radial-gradient(ellipse 52% 82% at 50% 0%, rgba(165,215,255,.65) 0%, rgba(80,150,255,.3) 40%, rgba(30,80,220,0) 66%), radial-gradient(ellipse 30% 45% at 50% 12%, rgba(190,230,255,.5) 0%, rgba(90,160,255,0) 70%), linear-gradient(to top, rgba(95,165,255,.55) 0%, rgba(50,110,240,.2) 45%, rgba(30,70,200,0) 72%); transform:rotateX(64deg); transform-origin:bottom center; pointer-events:none; }
+  .mound{ position:absolute; left:50%; bottom:-20px; z-index:3; width:620px; height:190px; margin-left:-310px; pointer-events:none; }
+  .mound svg{ width:100%; height:100%; display:block; }
+  .mound-glow{ position:absolute; left:50%; bottom:-40px; width:1100px; height:320px; margin-left:-550px; background:radial-gradient(ellipse 50% 62% at 50% 100%, rgba(170,220,255,.5) 0%, rgba(90,160,255,.2) 42%, rgba(40,100,240,0) 72%); pointer-events:none; }
+  .wall-scene{ position:relative; height:840px; transform-style:preserve-3d; will-change:transform; }
+  .wall3d{ position:absolute; inset:0; transform-style:preserve-3d; transform:translateZ(-1000px); animation:wallspin 90s linear infinite; }
+  @keyframes wallspin{ from{ transform:translateZ(-1000px) rotateY(0deg);} to{ transform:translateZ(-1000px) rotateY(-360deg);} }
+  .wcard{ position:absolute; left:50%; top:235px; width:450px; margin-left:-225px; border-radius:14px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.5); border:1px solid rgba(200,225,255,.35); background:#0e1e46; backface-visibility:hidden; }
+  a.wcard{ display:block; text-decoration:none; color:var(--ink); }
+  .wcard img{ width:100%; height:340px; object-fit:cover; display:block; }
+  .wcard .grad{ height:340px; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:36px; }
+  .wcard .bar{ position:absolute; left:0; right:0; bottom:0; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:28px 14px 11px; background:linear-gradient(to top, rgba(3,12,45,.85) 0%, rgba(3,12,45,.45) 55%, rgba(3,12,45,0) 100%); }
+  .wcard .bar .nm{ font-size:13.5px; font-weight:700; letter-spacing:.2px; }
+  .wcard .bar .go{ font-size:11.5px; font-weight:700; color:#8fc0ff; white-space:nowrap; }
+  .wcard .bar.only{ justify-content:flex-end; }
+  .wcard.back{ top:0; width:340px; margin-left:-170px; }
+  .wcard.back img{ height:270px; }
+  .guide{ position:absolute; left:50%; bottom:131px; z-index:4; width:95px; margin-left:-48px; animation:floaty 5s ease-in-out infinite alternate; pointer-events:none; }
+  @keyframes floaty{ from{ transform:translateY(0);} to{ transform:translateY(-7px);} }
+  .guide img{ width:100%; display:block; filter:drop-shadow(0 14px 24px rgba(0,20,80,.5)); }
+  .guide-shadow{ position:absolute; left:50%; bottom:-4px; width:120px; height:24px; transform:translateX(-50%); background:radial-gradient(ellipse at center, rgba(2,16,70,.65) 0%, rgba(2,16,70,0) 70%); border-radius:50%; }
   .avatar{ position:relative; z-index:4; margin:44px auto 0; width:230px; height:230px; border-radius:50%; overflow:hidden; border:3px solid rgba(160,200,255,.8); box-shadow:0 0 60px rgba(80,160,255,.55); background:#f5f1e8; }
   .avatar img{ width:100%; height:100%; object-fit:cover; object-position:top center; }
   .avatar-cap{ margin-top:16px; font-family:'Playfair Display',serif; font-size:20px; font-style:italic; color:#dbe9ff; text-align:center; }
@@ -175,13 +183,14 @@
     .lb-cert{ padding:48px 26px 44px; }
     .lb-cert-name{ font-size:26px; }
   }
-  @media (max-width:1500px){ .stage{ transform:scale(.9); } .wall-scene{ height:460px; } }
-  @media (max-width:1250px){ .stage{ transform:scale(.76); } .wall-scene{ height:410px; } }
-  @media (max-width:1050px){ .stage{ transform:scale(.62); } .wall-scene{ height:360px; } }
+  @media (max-width:1500px){ .stage{ transform:scale(.9); } .wall-scene{ height:800px; } }
+  @media (max-width:1250px){ .stage{ transform:scale(.76); } .wall-scene{ height:740px; } }
+  @media (max-width:1050px){ .stage{ transform:scale(.62); } .wall-scene{ height:680px; } }
   @media (max-width:900px){ .side{ display:none; } .headline h1{ font-size:52px; } .scene{ --sceneScale:.58; } h2.title{ font-size:34px; }
-    .stage{ transform:none; perspective:none; } .floor{ display:none; } .wall-scene{ height:auto; }
+    .stage{ transform:none; perspective:none; } .floor{ display:none; } .mound{ display:none; } .wall-scene{ height:auto; }
     .wall3d{ position:static; display:flex; flex-wrap:wrap; justify-content:center; gap:16px; animation:none; transform:none; }
-    .wcard{ position:static; margin:0; transform:none !important; } .guide{ margin-top:24px; width:120px; } }
+    .wcard{ position:relative; left:auto; top:auto; margin:0; width:min(450px,94vw); transform:none !important; } .wcard.back, .wcard.dup{ display:none; }
+    .guide{ position:relative; left:auto; bottom:auto; margin:24px auto 0; width:110px; } }
   @media (max-width:560px){ .scene{ --sceneScale:.46; } .headline h1{ font-size:76px; } .headline p{ font-size:22px; } .nav{ padding:20px; } .scroll-hint{ left:50%; transform:translateX(-50%); bottom:82px; white-space:nowrap; } .pills{ left:16px; right:16px; justify-content:center; bottom:24px; } .pills a{ padding:7px 12px; font-size:11px; } }
   button.pill-white{ border:none; cursor:pointer; font-family:'Inter',sans-serif; }
   .poster:focus-visible, .cert:focus-visible{ outline:2px solid var(--blue); outline-offset:3px; }
@@ -220,19 +229,39 @@
     <p class="sub">Selected projects</p>
     <div class="stage">
       <div class="floor"></div>
+      <div class="mound"><div class="mound-glow"></div><svg viewBox="0 0 620 190" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="moundPeak" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#dff3ff" stop-opacity=".8"/><stop offset="1" stop-color="#dff3ff" stop-opacity="0"/></radialGradient><radialGradient id="moundWater" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#bfe6ff" stop-opacity=".55"/><stop offset=".6" stop-color="#6db4ff" stop-opacity=".22"/><stop offset="1" stop-color="#6db4ff" stop-opacity="0"/></radialGradient><clipPath id="moundClip"><path d="M6,190 C34,156 62,136 98,122 C128,110 146,96 172,80 C182,74 190,70 202,62 C236,44 272,36 310,35 C348,36 384,44 418,62 C430,70 438,74 448,80 C474,96 492,110 522,122 C558,136 586,156 614,190 Z"/></clipPath></defs><ellipse cx="310" cy="178" rx="302" ry="20" fill="url(#moundWater)"/><g clip-path="url(#moundClip)"><rect x="0" y="0" width="620" height="190" fill="#1f66c2"/><path d="M240,30 L380,30 L424,76 L310,94 L196,76 Z" fill="#8fd0ff"/><path d="M196,76 L240,30 L310,94 Z" fill="#a8dcff" opacity=".55"/><path d="M310,94 L380,30 L424,76 Z" fill="#7cc2f7" opacity=".6"/><path d="M118,112 L196,76 L310,94 L248,140 L148,134 Z" fill="#5ea9ec"/><path d="M424,76 L502,112 L472,134 L372,140 L310,94 Z" fill="#4a97e6"/><path d="M30,162 L118,112 L148,134 L118,190 L10,190 Z" fill="#2f7cd3"/><path d="M148,134 L248,140 L238,190 L118,190 Z" fill="#256fc4"/><path d="M248,140 L310,94 L372,140 L382,190 L238,190 Z" fill="#3a86dd"/><path d="M372,140 L472,134 L502,190 L382,190 Z" fill="#1f66c2"/><path d="M472,134 L502,112 L590,162 L610,190 L502,190 Z" fill="#2f7cd3"/><path d="M268,58 L292,44 L306,60 L288,76 Z" fill="#dff3ff" opacity=".4"/><path d="M330,52 L354,42 L364,60 L344,72 Z" fill="#dff3ff" opacity=".3"/><path d="M210,104 L234,88 L248,102 L228,120 Z" fill="#9fd8ff" opacity=".3"/><path d="M392,100 L414,86 L426,102 L406,116 Z" fill="#9fd8ff" opacity=".25"/><path d="M0,158 C160,144 460,144 620,158 L620,190 L0,190 Z" fill="#06245c" opacity=".4"/></g><ellipse cx="310" cy="40" rx="92" ry="14" fill="url(#moundPeak)" opacity=".55"/><path d="M6,190 C34,156 62,136 98,122 C128,110 146,96 172,80 C182,74 190,70 202,62 C236,44 272,36 310,35 C348,36 384,44 418,62 C430,70 438,74 448,80 C474,96 492,110 522,122 C558,136 586,156 614,190" fill="none" stroke="#bfe6ff" stroke-width="2" opacity=".38"/></svg></div>
       <div class="wall-scene">
         <div class="wall3d">
-          <div class="wcard" style="transform:rotateY(-70deg) translateZ(700px)"><div class="grad" style="background:linear-gradient(135deg,#0c4a6e,#0284c7)">HealthTrack</div><div class="meta"><h3>HealthTrack</h3><p>Health tracking web app with a clean, modern dashboard</p><a href="https://healthtrack-rouge-nu.vercel.app" target="_blank" rel="noopener">Visit live →</a></div></div>
-          <div class="wcard" style="transform:rotateY(-47deg) translateZ(700px)"><div class="grad" style="background:linear-gradient(135deg,#052e16,#16a34a)">MediGuide</div><div class="meta"><h3>MediGuide</h3><p>Symptom-based health guidance Android app — Gemini AI</p></div></div>
-          <div class="wcard" style="transform:rotateY(-23deg) translateZ(700px)"><img src="assets/proj-buildsync.jpg" alt="BuildSync AI dashboard screenshot"><div class="meta"><h3>BuildSync AI</h3><p>AI construction management platform — Next.js + MongoDB + Gemini</p><a href="https://buildsync-ai.vercel.app" target="_blank" rel="noopener">Visit live →</a></div></div>
-          <div class="wcard" style="transform:rotateY(0deg) translateZ(700px)"><img src="assets/proj-makaanly.jpg" alt="Makaanly real estate marketplace screenshot"><div class="meta"><h3>Makaanly</h3><p>Real estate marketplace with Android app — React + Node + MongoDB</p><a href="https://makaanly.vercel.app" target="_blank" rel="noopener">Visit live →</a></div></div>
-          <div class="wcard" style="transform:rotateY(23deg) translateZ(700px)"><img src="assets/proj-moxi.jpg" alt="Moxi clothing store screenshot"><div class="meta"><h3>Moxi</h3><p>Clothing e-commerce store — Next.js + Turso database</p><a href="https://moxi-iota.vercel.app" target="_blank" rel="noopener">Visit live →</a></div></div>
-          <div class="wcard" style="transform:rotateY(47deg) translateZ(700px)"><div class="grad" style="background:linear-gradient(135deg,#3b0764,#a21caf)">Nexora AI</div><div class="meta"><h3>Nexora AI</h3><p>AI tools platform for students &amp; freelancers — 6 AI tools</p><a href="https://nexora-ai-sigma-drab.vercel.app" target="_blank" rel="noopener">Visit live →</a></div></div>
-          <div class="wcard" style="transform:rotateY(70deg) translateZ(700px)"><div class="grad" style="background:linear-gradient(135deg,#111827,#b45309)">Fyntrica</div><div class="meta"><h3>Fyntrica</h3><p>Perfume store with 16 fragrances — elegant shopping experience</p><a href="https://fyntrica.vercel.app" target="_blank" rel="noopener">Visit live →</a></div></div>
+          <div class="wcard back" style="transform:rotateY(12.85deg) translateZ(650px)"><img src="assets/poster-1.jpg" alt="Graphic design poster by Ayesha Madni"></div>
+          <div class="wcard back" style="transform:rotateY(42.85deg) translateZ(650px)"><img src="assets/design-1.jpg" alt="DAZORA fashion design by Ayesha Madni"></div>
+          <div class="wcard back" style="transform:rotateY(72.85deg) translateZ(650px)"><img src="assets/gen-2.jpg" alt="VELMARA fashion poster design by Ayesha Madni"></div>
+          <div class="wcard back" style="transform:rotateY(102.85deg) translateZ(650px)"><img src="assets/design-5.jpg" alt="Fashion magazine design by Ayesha Madni"></div>
+          <div class="wcard back" style="transform:rotateY(132.85deg) translateZ(650px)"><img src="assets/tee-3.jpg" alt="Apparel t-shirt design by Ayesha Madni"></div>
+          <div class="wcard back" style="transform:rotateY(162.85deg) translateZ(650px)"><img src="assets/gen-1.jpg" alt="AI automation poster design by Ayesha Madni"></div>
+          <div class="wcard back" style="transform:rotateY(192.85deg) translateZ(650px)"><img src="assets/poster-1.jpg" alt="Graphic design poster by Ayesha Madni"></div>
+          <div class="wcard back" style="transform:rotateY(222.85deg) translateZ(650px)"><img src="assets/design-1.jpg" alt="DAZORA fashion design by Ayesha Madni"></div>
+          <div class="wcard back" style="transform:rotateY(252.85deg) translateZ(650px)"><img src="assets/gen-2.jpg" alt="VELMARA fashion poster design by Ayesha Madni"></div>
+          <div class="wcard back" style="transform:rotateY(282.85deg) translateZ(650px)"><img src="assets/design-5.jpg" alt="Fashion magazine design by Ayesha Madni"></div>
+          <div class="wcard back" style="transform:rotateY(312.85deg) translateZ(650px)"><img src="assets/tee-3.jpg" alt="Apparel t-shirt design by Ayesha Madni"></div>
+          <div class="wcard back" style="transform:rotateY(342.85deg) translateZ(650px)"><img src="assets/gen-1.jpg" alt="AI automation poster design by Ayesha Madni"></div>
+          <a class="wcard" style="transform:rotateY(0deg) translateZ(1000px)" href="https://makaanly.vercel.app" target="_blank" rel="noopener"><img src="assets/proj-makaanly.jpg" alt="Makaanly real estate marketplace screenshot"><span class="bar"><span class="nm">Makaanly</span><span class="go">Visit live →</span></span></a>
+          <a class="wcard" style="transform:rotateY(25.7deg) translateZ(1000px)" href="https://buildsync-ai.vercel.app" target="_blank" rel="noopener"><img src="assets/proj-buildsync.jpg" alt="BuildSync AI dashboard screenshot"><span class="bar"><span class="nm">BuildSync AI</span><span class="go">Visit live →</span></span></a>
+          <a class="wcard" style="transform:rotateY(51.4deg) translateZ(1000px)" href="https://moxi-iota.vercel.app" target="_blank" rel="noopener"><img src="assets/proj-moxi.jpg" alt="Moxi clothing store screenshot"><span class="bar"><span class="nm">Moxi</span><span class="go">Visit live →</span></span></a>
+          <a class="wcard" style="transform:rotateY(77.1deg) translateZ(1000px)" href="https://nexora-ai-sigma-drab.vercel.app" target="_blank" rel="noopener"><div class="grad" style="background:linear-gradient(135deg,#3b0764,#a21caf)">Nexora AI</div><span class="bar only"><span class="go">Visit live →</span></span></a>
+          <a class="wcard" style="transform:rotateY(102.8deg) translateZ(1000px)" href="https://fyntrica.vercel.app" target="_blank" rel="noopener"><div class="grad" style="background:linear-gradient(135deg,#111827,#b45309)">Fyntrica</div><span class="bar only"><span class="go">Visit live →</span></span></a>
+          <div class="wcard" style="transform:rotateY(128.5deg) translateZ(1000px)"><div class="grad" style="background:linear-gradient(135deg,#052e16,#16a34a)">MediGuide</div></div>
+          <a class="wcard" style="transform:rotateY(154.2deg) translateZ(1000px)" href="https://healthtrack-rouge-nu.vercel.app" target="_blank" rel="noopener"><div class="grad" style="background:linear-gradient(135deg,#0c4a6e,#0284c7)">HealthTrack</div><span class="bar only"><span class="go">Visit live →</span></span></a>
+          <a class="wcard dup" style="transform:rotateY(180deg) translateZ(1000px)" href="https://makaanly.vercel.app" target="_blank" rel="noopener"><img src="assets/proj-makaanly.jpg" alt="Makaanly real estate marketplace screenshot"><span class="bar"><span class="nm">Makaanly</span><span class="go">Visit live →</span></span></a>
+          <a class="wcard dup" style="transform:rotateY(205.7deg) translateZ(1000px)" href="https://buildsync-ai.vercel.app" target="_blank" rel="noopener"><img src="assets/proj-buildsync.jpg" alt="BuildSync AI dashboard screenshot"><span class="bar"><span class="nm">BuildSync AI</span><span class="go">Visit live →</span></span></a>
+          <a class="wcard dup" style="transform:rotateY(231.4deg) translateZ(1000px)" href="https://moxi-iota.vercel.app" target="_blank" rel="noopener"><img src="assets/proj-moxi.jpg" alt="Moxi clothing store screenshot"><span class="bar"><span class="nm">Moxi</span><span class="go">Visit live →</span></span></a>
+          <a class="wcard dup" style="transform:rotateY(257.1deg) translateZ(1000px)" href="https://nexora-ai-sigma-drab.vercel.app" target="_blank" rel="noopener"><div class="grad" style="background:linear-gradient(135deg,#3b0764,#a21caf)">Nexora AI</div><span class="bar only"><span class="go">Visit live →</span></span></a>
+          <a class="wcard dup" style="transform:rotateY(282.8deg) translateZ(1000px)" href="https://fyntrica.vercel.app" target="_blank" rel="noopener"><div class="grad" style="background:linear-gradient(135deg,#111827,#b45309)">Fyntrica</div><span class="bar only"><span class="go">Visit live →</span></span></a>
+          <div class="wcard dup" style="transform:rotateY(308.5deg) translateZ(1000px)"><div class="grad" style="background:linear-gradient(135deg,#052e16,#16a34a)">MediGuide</div></div>
+          <a class="wcard dup" style="transform:rotateY(334.2deg) translateZ(1000px)" href="https://healthtrack-rouge-nu.vercel.app" target="_blank" rel="noopener"><div class="grad" style="background:linear-gradient(135deg,#0c4a6e,#0284c7)">HealthTrack</div><span class="bar only"><span class="go">Visit live →</span></span></a>
         </div>
       </div>
+      <div class="guide"><img src="assets/char-photo-cut.png" alt="Ayesha Madni standing in the gallery"><div class="guide-shadow"></div></div>
     </div>
-    <div class="guide"><img src="assets/char-fullbody-cut.png" alt="Ayesha Madni character standing in the gallery"><div class="guide-shadow"></div></div>
     <p class="avatar-cap">“Let me show you around.”</p>
   </div>
 </section>
